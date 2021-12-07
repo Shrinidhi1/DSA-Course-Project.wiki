@@ -3,7 +3,7 @@
 3. Display available products (by default order).
 4. Choose filters.
 <br>Filter 1: Brands
-<br>Filter 2: Prince range
+<br>Filter 2: Price range
 <br>Filter 3: Color
 5. Choose sorting.
 <br>Sort 1: Arrival(Latest)
