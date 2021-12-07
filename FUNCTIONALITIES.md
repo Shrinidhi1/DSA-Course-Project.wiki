@@ -1,4 +1,3 @@
-# **FUNCTIONALITIES**
 1. Display offers and sales available.
 2. Search for products.
 3. Display available products (by default order).
