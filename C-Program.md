@@ -17,13 +17,13 @@ struct product
 struct mainproduct
 {
     char name[15];
-    struct product;
+    struct product prod;
 };
 
 struct category
 {
     char name[15];
-    struct mainproduct;
+    struct mainproduct MP;
 };
 
 struct discount
