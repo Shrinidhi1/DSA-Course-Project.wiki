@@ -1,6 +1,5 @@
 # Main code
 #include<stdio.h>
- 
 #include<stdlib.h>
 
 struct product
@@ -13,18 +12,14 @@ struct product
     char brand[10];
     float rating;
     char size[5];
-};
-
-struct mainproduct
-{
-    char name[15];
-    struct product prod;
+    char type[10];
+    char user[5];
 };
 
 struct category
 {
     char name[15];
-    struct mainproduct MP;
+    struct product P;
 };
 
 struct discount
@@ -81,6 +76,5 @@ int main()
                                         printf("\n Incorrect Choice");
                                         break;
                 }
-        }
         return 0;
 }
