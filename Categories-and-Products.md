@@ -32,4 +32,14 @@
 ### - Dumbells
 ### - Skipping ropes
 ## 5. Healthcare and Cosmetics
+### - Facial steamer
+### - Slimming oil
+### - Aloe vera juice
+### - Gels
+### - Skin care and creams
+### - Lotions
+### - Lipsticks
+### - Nail polishes
+### - hair colourants and sprays
+
 ## 6. Grocery  
