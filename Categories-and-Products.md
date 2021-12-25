@@ -6,7 +6,8 @@
 ### - Heathcare devices
 ### - Styling devices
 ## 2. Clothing and Accessories
-### - Tops, dresses, T-shirts
+### - Tops, dresses
+### - T-shirts and shirts
 ### - Suits and Blazers
 ### - Sarees, Kurtas and more
 ### - Bottom Wear, Jackets, Denims
