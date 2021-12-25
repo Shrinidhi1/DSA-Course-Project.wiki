@@ -22,5 +22,14 @@
 ### - Beds
 ### - Chairs, Tables and office desks
 ## 4. Sports and Fitness
+### - Balls and Bats
+### - Nets and Racquets
+### - Footwears
+### - Elbow pads and sports gloves
+### - Skating shoes
+### - Treadmills
+### - stationary bike
+### - Dumbells
+### - Skipping ropes
 ## 5. Healthcare and Cosmetics
 ## 6. Grocery  
