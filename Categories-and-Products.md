@@ -24,8 +24,7 @@
 ## 4. Sports and Fitness
  - Balls and Bats
  - Nets and Racquets
- - Footwears
- - Elbow pads and sports gloves
+ - Elbow pads and Gloves
  - Skating shoes
  - Treadmills
  - Dumbells
@@ -44,7 +43,8 @@
  - Grains
  - Dairy products
  - Vegetables
- - Fruits and Dry fruits
+ - Fruits
+ - Dry fruits
  - Snacks 
  - Drinks
  - Bread and Bakery
