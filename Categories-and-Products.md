@@ -1,20 +1,20 @@
 ## 1. Electronic Appliances 
 ### - Laptops and Desktops
 ### - Headphones and Speakers
-### - Smartwatches and Bands
-### - Mobile, computer and gaming accessories
-### - Heathcare devices
+### - Mobiles
+### - Gaming accessories
 ### - Styling devices
 ## 2. Clothing and Accessories
-### - Tops, dresses
+### - Tops and dresses
 ### - T-shirts and shirts
 ### - Suits and Blazers
 ### - Sarees, Kurtas and more
-### - Bottom Wear, Jackets, Denims
+### - Bottom Wear
+### - Jackets and coats
 ### - Boots, Casuals, Flipflops and more
 ### - Bags
-### - Watches, Wallets, Sunglasses
-### - Jewellary
+### - Watches, Wallets and Sunglasses
+### - Jewellery
 ## 3. Furniture
 ### - Mattresses
 ### - Dining sets
