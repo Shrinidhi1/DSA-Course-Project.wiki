@@ -17,9 +17,9 @@
 ### - Jewellary
 ## 3. Furniture
 ### - Mattresses, Dining sets
-### - Living room furniture
-### - Bedroom furniture
-### - Space saving furniture
+### - Sofas and recliners
+### - Beds, chairs
+### - Tables and office desks
 ## 4. Sports and Fitness
 ## 5. Healthcare and Cosmetics
 ## 6. Grocery  
