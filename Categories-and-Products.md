@@ -41,5 +41,12 @@
 ### - Lipsticks
 ### - Nail polishes
 ### - hair colourants and sprays
-
-## 6. Grocery  
+## 6. Grocery 
+### - Grains
+### - Households
+### - Dairy products
+### - Vegetables
+### - Fruits and DryFruits
+### - Snacks 
+### - Drinks
+### - Bread/Bakery
