@@ -16,10 +16,11 @@
 ### - Watches, Wallets, Sunglasses
 ### - Jewellary
 ## 3. Furniture
-### - Mattresses, Dining sets
+### - Mattresses
+### - Dining sets
 ### - Sofas and recliners
-### - Beds, chairs
-### - Tables and office desks
+### - Beds
+### - Chairs, Tables and office desks
 ## 4. Sports and Fitness
 ## 5. Healthcare and Cosmetics
 ## 6. Grocery  
