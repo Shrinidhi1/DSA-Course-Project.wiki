@@ -28,7 +28,6 @@
 ### - Elbow pads and sports gloves
 ### - Skating shoes
 ### - Treadmills
-### - stationary bike
 ### - Dumbells
 ### - Skipping ropes
 ## 5. Healthcare and Cosmetics
