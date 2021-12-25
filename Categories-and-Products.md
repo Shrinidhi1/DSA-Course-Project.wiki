@@ -46,7 +46,7 @@
 ### - Households
 ### - Dairy products
 ### - Vegetables
-### - Fruits and DryFruits
+### - Fruits and Dryfruits
 ### - Snacks 
 ### - Drinks
-### - Bread/Bakery
+### - Bread and Bakery
