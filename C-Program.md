@@ -291,3 +291,37 @@ void load_from_file()
 }
 
 
+void electronics()
+{
+
+}
+
+void clothing()
+{
+
+}
+
+void furniture()
+{
+
+}
+
+void sports()
+{
+
+}
+
+void healthcare()
+{
+
+}
+
+void grocery()
+{
+
+}
+
+void search()
+{
+    
+}
