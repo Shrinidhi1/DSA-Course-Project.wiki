@@ -79,6 +79,7 @@ typedef struct cart
 {
     char productName[15];
     int productNo;
+    float price;
 }CART;
 
 
