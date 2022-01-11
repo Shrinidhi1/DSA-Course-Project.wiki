@@ -1,16 +1,18 @@
-# Main code
 #include<stdio.h>
 #include<stdlib.h>
 
 typedef struct Electronics
 {
     char name[20];
-    char productNo;
+    int productNo;
     float price;
     char brand[10];
     float rating;
     char extra[20];
 }EA;
+
+EA elec[100];
+int count1 = 0;
 
 typedef struct Clothing
 {
@@ -24,6 +26,9 @@ typedef struct Clothing
     char user[5];
 }CA;
 
+CA cloth[100];
+int count2 = 0;
+
 typedef struct Furniture
 {
     char name[15];
@@ -35,6 +40,9 @@ typedef struct Furniture
     char size[5];
 }FN;
 
+FN furn[100];
+int count3 = 0;
+
 typedef struct Sports
 {
     char name[15];
@@ -45,6 +53,9 @@ typedef struct Sports
     float rating;
     char size[5];
 }SF;
+
+SF sport[100];
+int count4 = 0;
 
 typedef struct Healthcare
 {
@@ -58,6 +69,9 @@ typedef struct Healthcare
     char extra[20];
 }HC;
 
+HC heal[100];
+int count5 = 0;
+
 typedef struct Grocery
 {
     char name[15];
@@ -68,6 +82,9 @@ typedef struct Grocery
     char quantity[5];
     char extra[20];
 }GR;
+
+GR groc[100];
+int count6 = 0;
 
 typedef struct discount
 {
@@ -82,6 +99,14 @@ typedef struct cart
     float price;
 }CART;
 
+void load_from_file();
+void electronics();
+void clothing();
+void furniture();
+void sports();
+void healthcare();
+void grocery();
+void search();
 
 int main()
 {
@@ -102,26 +127,26 @@ int main()
     scanf("%d", &choice);
     switch(choice)
                 {
-                        case 1:
-                                        
+                        case 1:        
+                                        electronics();
                                         break;
                         case 2:
-                                        
+                                        clothing();
                                         break;
                         case 3:
-                                        
+                                        furniture();
                                         break;
                         case 4:
-                                        
+                                        sports();
                                         break;
                         case 5:
-                                        
+                                        healthcare();
                                         break;
                         case 6:
-                                        
+                                        grocery();
                                         break;
                         case 7:
-                                        
+                                        search();
                                         break;
 
                         case 8:
@@ -137,15 +162,132 @@ int main()
 
 void load_from_file()
 {
-    FILE *fp;
+    FILE *fp1;
 
     // Open the file in read mode
-    fp = fopen("All_Products.txt", "r");
+    fp1 = fopen("All_Products.txt", "r");
 
     // Check if the file was successfully opened
-    if (fp == NULL)
+    if (fp1 == NULL)
     {
         printf("File Not found\n");
         return;
     }
+
+    // Until the end of the file, read all the file data
+    while(!feof(fp1))
+    {
+        fscanf(fp1,"%[^\n]s%[^\n]d%[^\n]f%[^\n]s%[^\n]f%[^\n]s", elec[count1].name, &elec[count1].productNo, &elec[count1].price, elec[count1].brand, &elec[count1].rating, elec[count1].extra );
+        count1 ++;
+    }
+    count1 --;
+    fclose(fp1);
+
+    FILE *fp2;
+
+    // Open the file in read mode
+    fp2 = fopen("All_Products.txt", "r");
+
+    // Check if the file was successfully opened
+    if (fp2 == NULL)
+    {
+        printf("File Not found\n");
+        return;
+    }
+
+    // Until the end of the file, read all the file data
+    while(!feof(fp2))
+    {
+        fscanf(fp2,"%[^\n]s%[^\n]d%[^\n]f%[^\n]s%[^\n]s%[^\n]f%[^\n]s%[^\n]s", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user);
+        count2 ++;
+    }
+    count2 --;
+    fclose(fp2);
+
+    FILE *fp3;
+
+    // Open the file in read mode
+    fp3 = fopen("All_Products.txt", "r");
+
+    // Check if the file was successfully opened
+    if (fp3 == NULL)
+    {
+        printf("File Not found\n");
+        return;
+    }
+
+    // Until the end of the file, read all the file data
+    while(!feof(fp3))
+    {
+        fscanf(fp3,"%[^\n]s%[^\n]d%[^\n]f%[^\n]s%[^\n]s%[^\n]f%[^\n]s", furn[count3].name, &furn[count3].productNo, &furn[count3].price, furn[count3].color, furn[count3].brand, &furn[count3].rating, furn[count3].size);
+        count3 ++;
+    }
+    count3 --;
+    fclose(fp3);
+
+    FILE *fp4;
+
+    // Open the file in read mode
+    fp4 = fopen("All_Products.txt", "r");
+
+    // Check if the file was successfully opened
+    if (fp4 == NULL)
+    {
+        printf("File Not found\n");
+        return;
+    }
+
+    // Until the end of the file, read all the file data
+    while(!feof(fp4))
+    {
+        fscanf(fp4,"%[^\n]s%[^\n]d%[^\n]f%[^\n]s%[^\n]s%[^\n]f%[^\n]s", sport[count4].name, &sport[count4].productNo, &sport[count4].price, sport[count4].color, sport[count4].brand, &sport[count4].rating, sport[count4].size);
+        count4 ++;
+    }
+    count4 --;
+    fclose(fp4);
+
+    FILE *fp5;
+
+    // Open the file in read mode
+    fp5 = fopen("All_Products.txt", "r");
+
+    // Check if the file was successfully opened
+    if (fp5 == NULL)
+    {
+        printf("File Not found\n");
+        return;
+    }
+
+    // Until the end of the file, read all the file data
+    while(!feof(fp5))
+    {
+        fscanf(fp5,"%[^\n]s%[^\n]d%[^\n]f%[^\n]s%[^\n]s%[^\n]f%[^\n]s%[^\n]s", heal[count5].name, &heal[count5].productNo, &heal[count5].price, heal[count5].color, heal[count5].brand, &heal[count5].rating, heal[count5].size, heal[count5].extra);
+        count5 ++;
+    }
+    count5 --;
+    fclose(fp5);
+
+    FILE *fp6;
+
+    // Open the file in read mode
+    fp6 = fopen("All_Products.txt", "r");
+
+    // Check if the file was successfully opened
+    if (fp6 == NULL)
+    {
+        printf("File Not found\n");
+        return;
+    }
+
+    // Until the end of the file, read all the file data
+    while(!feof(fp6))
+    {
+        fscanf(fp6,"%[^\n]s%[^\n]d%[^\n]f%[^\n]s%[^\n]f%[^\n]s%[^\n]s", groc[count6].name, &groc[count6].productNo, &groc[count6].price, groc[count6].brand, &groc[count6].rating, groc[count6].quantity, groc[count6].extra);
+        count6 ++;
+    }
+    count6 --;
+    fclose(fp6);
+
 }
+
+
