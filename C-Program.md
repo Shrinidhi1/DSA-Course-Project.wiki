@@ -2,34 +2,89 @@
 #include<stdio.h>
 #include<stdlib.h>
 
-struct product
+typedef struct Electronics
+{
+    char name[20];
+    char productNo;
+    float price;
+    char brand[10];
+    float rating;
+    char extra[20];
+}EA;
+
+typedef struct Clothing
 {
     char name[15];
     int productNo;
-    float cost;
+    float price;
     char color[5];
-    int quantity;
     char brand[10];
     float rating;
     char size[5];
-    char type[10];
     char user[5];
-};
+}CA;
 
-struct category
+typedef struct Furniture
 {
     char name[15];
-    struct product P;
-};
+    int productNo;
+    float price;
+    char color[5];
+    char brand[10];
+    float rating;
+    char size[5];
+}FN;
 
-struct discount
+typedef struct Sports
+{
+    char name[15];
+    int productNo;
+    float price;
+    char color[5];
+    char brand[10];
+    float rating;
+    char size[5];
+}SF;
+
+typedef struct Healthcare
+{
+    char name[15];
+    int productNo;
+    float price;
+    char color[5];
+    char brand[10];
+    float rating;
+    char size[5];
+    char extra[20];
+}HC;
+
+typedef struct Grocery
+{
+    char name[15];
+    int productNo;
+    float price;
+    char brand[10];
+    float rating;
+    char quantity[5];
+    char extra[20];
+}GR;
+
+typedef struct discount
 {
     char name[15];
     float percent;
-};
+}DSC;
+
+typedef struct cart
+{
+    char productName[15];
+    int productNo;
+}CART;
+
 
 int main()
 {
+    load_from_file();
     int choice;
     printf("----------------AMAZON----------------\n");
     printf("Earth's most customer centric company\n");
@@ -73,8 +128,23 @@ int main()
                                         break;
 
                         default:
-                                        printf("\n Incorrect Choice");
+                                        printf("\nIncorrect Choice");
                                         break;
                 }
-        return 0;
+    return 0;
+}
+
+void load_from_file()
+{
+    FILE *fp;
+
+    // Open the file in read mode
+    fp = fopen("All_Products.txt", "r");
+
+    // Check if the file was successfully opened
+    if (fp == NULL)
+    {
+        printf("File Not found\n");
+        return;
+    }
 }
