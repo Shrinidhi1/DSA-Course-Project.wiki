@@ -97,9 +97,11 @@ typedef struct cart
     char productName[15];
     int productNo;
     float price;
+    struct cart *next;
 }CART;
 
 void load_from_file();
+void menu();
 void electronics();
 void clothing();
 void furniture();
@@ -107,56 +109,15 @@ void sports();
 void healthcare();
 void grocery();
 void search();
+void displayCart();
+void addToCart();
 
 int main()
 {
     load_from_file();
-    int choice;
     printf("----------------AMAZON----------------\n");
     printf("Earth's most customer centric company\n");
-    printf("---------------Categories-------------");
-    printf("\n1. Electronic Appliances");
-    printf("\n2. Clothing and Accessories");
-    printf("\n3. Furniture");
-    printf("\n4. Sports and Fitness");
-    printf("\n5. Healthcare and Cosmetics");
-    printf("\n6. Grocery");
-    printf("\n7. Search product");
-    printf("\n8. Exit");
-    printf("\nEnter your choice: ");
-    scanf("%d", &choice);
-    switch(choice)
-                {
-                        case 1:        
-                                        electronics();
-                                        break;
-                        case 2:
-                                        clothing();
-                                        break;
-                        case 3:
-                                        furniture();
-                                        break;
-                        case 4:
-                                        sports();
-                                        break;
-                        case 5:
-                                        healthcare();
-                                        break;
-                        case 6:
-                                        grocery();
-                                        break;
-                        case 7:
-                                        search();
-                                        break;
-
-                        case 8:
-                                        exit(0);
-                                        break;
-
-                        default:
-                                        printf("\nIncorrect Choice");
-                                        break;
-                }
+    menu();
     return 0;
 }
 
@@ -290,6 +251,57 @@ void load_from_file()
 
 }
 
+void menu()
+{
+    int choice;
+    printf("---------------Categories-------------");
+    printf("\n1. Electronic Appliances");
+    printf("\n2. Clothing and Accessories");
+    printf("\n3. Furniture");
+    printf("\n4. Sports and Fitness");
+    printf("\n5. Healthcare and Cosmetics");
+    printf("\n6. Grocery");
+    printf("\n7. Search product");
+    printf("\n8. Cart");
+    printf("\n9. Exit");
+    printf("\nEnter your choice: ");
+    scanf("%d", &choice);
+    switch(choice)
+                {
+                        case 1:        
+                                        electronics();
+                                        break;
+                        case 2:
+                                        clothing();
+                                        break;
+                        case 3:
+                                        furniture();
+                                        break;
+                        case 4:
+                                        sports();
+                                        break;
+                        case 5:
+                                        healthcare();
+                                        break;
+                        case 6:
+                                        grocery();
+                                        break;
+                        case 7:
+                                        search();
+                                        break;
+                        case 8:
+                                        displayCart();
+                                        break;
+                        
+                        case 9:
+                                        exit(0);
+                                        break;
+
+                        default:
+                                        printf("\nIncorrect Choice");
+                                        break;
+                }
+}
 
 void electronics()
 {
@@ -324,4 +336,14 @@ void grocery()
 void search()
 {
     
+}
+
+void displayCart()
+{
+
+}
+
+void addToCart()
+{
+
 }
