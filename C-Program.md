@@ -313,7 +313,7 @@ void menu()
 
 void electronics()
 {
-    int choice, i, j, choice1, choice2, pNo;
+    int choice, i, j, choice1, choice2, choice3, pNo;
     float pr1, pr2;
     char bName[10];
 
@@ -327,9 +327,14 @@ void electronics()
     printf("\nEnter your choice: ");
     scanf("%d", &choice);
 
+    if( choice == 6)
+        menu();
+
+    else
+    {
     printf("--------Sorting Criteria--------");
     printf("\n1. Latest Arrival");
-    printf("\n2. Review");
+    printf("\n2. Rating");
     printf("\n3. None");
     printf("\nEnter choice: ");
     scanf("%d", choice1);
@@ -351,6 +356,9 @@ void electronics()
         sort2(elec[], elec[].rating);
     }
 
+    else
+        exit(0);
+
     if( choice2 == 1)
     {
         printf("Enter the brand name: ");
@@ -363,20 +371,43 @@ void electronics()
         scanf("%f %f", &pr1, &pr2);
     }
 
-    else()
+    else
+       exit(0);
     
     if( choice == 1)
     {
-        for(i=0; i<count1; i++)
+        if( choice2 == 1)
         {
-            if(elec[i].type == 1)
+            for(i=0; i<count1; i++)
             {
+                if( elec[i].type == 1 && elec[i].brand == bname)
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", elec[count1].name, elec[count1].productNo, elec[count1].price, elec[count1].brand, elec[count1].rating, elec[count1].extra );
+            }   
+        }
+
+        else if(choice2 == 2)
+        {
+            for(i=0; i<count1; i++)
+            {
+               if( elec[i].type == 1 && elec[i].price > pr1 && elec[i].price < pr2)
+                printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", elec[count1].name, elec[count1].productNo, elec[count1].price, elec[count1].brand, elec[count1].rating, elec[count1].extra );
+            }
+                  
+        }
+
+        else
+        {
+            for(i=0; i<count1; i++)
+            {
+                if(elec[i].type == 1)
                 printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", elec[count1].name, elec[count1].productNo, elec[count1].price, elec[count1].brand, elec[count1].rating, elec[count1].extra );
             }
         }
+
         printf("Press 1 to add product to cart, 0 for main menu");
-        scanf("%d", &choice4);
-        if(choice1 == 1)
+        scanf("%d", &choice3);
+
+        if(choice3 == 1)
         {
             printf("Enter productNo to add to cart: ");
             scanf("%d", &pNo);
@@ -386,7 +417,6 @@ void electronics()
                   addToCart(elec[j].name, pNo, elec[j].price);
             }
         }
-
         else
             menu();
 
@@ -394,25 +424,195 @@ void electronics()
 
     else if( choice == 2)
     {
-        
+        if( choice2 == 1)
+        {
+            for(i=0; i<count1; i++)
+            {
+                if( elec[i].type == 2 && elec[i].brand == bname)
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", elec[count1].name, elec[count1].productNo, elec[count1].price, elec[count1].brand, elec[count1].rating, elec[count1].extra );
+            }   
+        }
+
+        else if(choice2 == 2)
+        {
+            for(i=0; i<count1; i++)
+            {
+               if( elec[i].type == 2 && elec[i].price > pr1 && elec[i].price < pr2)
+                printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", elec[count1].name, elec[count1].productNo, elec[count1].price, elec[count1].brand, elec[count1].rating, elec[count1].extra );
+            }
+                  
+        }
+
+        else
+        {
+            for(i=0; i<count1; i++)
+            {
+                if(elec[i].type == 2)
+                printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", elec[count1].name, elec[count1].productNo, elec[count1].price, elec[count1].brand, elec[count1].rating, elec[count1].extra );
+            }
+        }
+
+        printf("Press 1 to add product to cart, 0 for main menu");
+        scanf("%d", &choice3);
+
+        if(choice3 == 1)
+        {
+            printf("Enter productNo to add to cart: ");
+            scanf("%d", &pNo);
+            for(j=0; j<count1; j++)
+            {
+                if(elec[j].productNo == pNo)
+                  addToCart(elec[j].name, pNo, elec[j].price);
+            }
+        }
+        else
+            menu();
+
     }
 
     else if( choice == 3)
     {
-        
+        if( choice2 == 1)
+        {
+            for(i=0; i<count1; i++)
+            {
+                if( elec[i].type == 3 && elec[i].brand == bname)
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", elec[count1].name, elec[count1].productNo, elec[count1].price, elec[count1].brand, elec[count1].rating, elec[count1].extra );
+            }   
+        }
+
+        else if(choice2 == 2)
+        {
+            for(i=0; i<count1; i++)
+            {
+               if( elec[i].type == 3 && elec[i].price > pr1 && elec[i].price < pr2)
+                printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", elec[count1].name, elec[count1].productNo, elec[count1].price, elec[count1].brand, elec[count1].rating, elec[count1].extra );
+            }
+                  
+        }
+
+        else
+        {
+            for(i=0; i<count1; i++)
+            {
+                if(elec[i].type == 3)
+                printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", elec[count1].name, elec[count1].productNo, elec[count1].price, elec[count1].brand, elec[count1].rating, elec[count1].extra );
+            }
+        }
+
+        printf("Press 1 to add product to cart, 0 for main menu");
+        scanf("%d", &choice3);
+
+        if(choice3 == 1)
+        {
+            printf("Enter productNo to add to cart: ");
+            scanf("%d", &pNo);
+            for(j=0; j<count1; j++)
+            {
+                if(elec[j].productNo == pNo)
+                  addToCart(elec[j].name, pNo, elec[j].price);
+            }
+        }
+        else
+            menu();
+
     }
 
     else if( choice == 4)
     {
-        
+        if( choice2 == 4)
+        {
+            for(i=0; i<count1; i++)
+            {
+                if( elec[i].type == 4 && elec[i].brand == bname)
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", elec[count1].name, elec[count1].productNo, elec[count1].price, elec[count1].brand, elec[count1].rating, elec[count1].extra );
+            }   
+        }
+
+        else if(choice2 == 2)
+        {
+            for(i=0; i<count1; i++)
+            {
+               if( elec[i].type == 4 && elec[i].price > pr1 && elec[i].price < pr2)
+                printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", elec[count1].name, elec[count1].productNo, elec[count1].price, elec[count1].brand, elec[count1].rating, elec[count1].extra );
+            }
+                  
+        }
+
+        else
+        {
+            for(i=0; i<count1; i++)
+            {
+                if(elec[i].type == 4)
+                printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", elec[count1].name, elec[count1].productNo, elec[count1].price, elec[count1].brand, elec[count1].rating, elec[count1].extra );
+            }
+        }
+
+        printf("Press 1 to add product to cart, 0 for main menu");
+        scanf("%d", &choice3);
+
+        if(choice3 == 1)
+        {
+            printf("Enter productNo to add to cart: ");
+            scanf("%d", &pNo);
+            for(j=0; j<count1; j++)
+            {
+                if(elec[j].productNo == pNo)
+                  addToCart(elec[j].name, pNo, elec[j].price);
+            }
+        }
+        else
+            menu();
+
     }
-    else if( choice == 5)
-    {
-        
-    }
-    
+
     else
-        menu();
+    {
+        if( choice2 == 1)
+        {
+            for(i=0; i<count1; i++)
+            {
+                if( elec[i].type == 5 && elec[i].brand == bname)
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", elec[count1].name, elec[count1].productNo, elec[count1].price, elec[count1].brand, elec[count1].rating, elec[count1].extra );
+            }   
+        }
+
+        else if(choice2 == 2)
+        {
+            for(i=0; i<count1; i++)
+            {
+               if( elec[i].type == 5 && elec[i].price > pr1 && elec[i].price < pr2)
+                printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", elec[count1].name, elec[count1].productNo, elec[count1].price, elec[count1].brand, elec[count1].rating, elec[count1].extra );
+            }
+                  
+        }
+
+        else
+        {
+            for(i=0; i<count1; i++)
+            {
+                if(elec[i].type == 5)
+                printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", elec[count1].name, elec[count1].productNo, elec[count1].price, elec[count1].brand, elec[count1].rating, elec[count1].extra );
+            }
+        }
+
+        printf("Press 1 to add product to cart, 0 for main menu");
+        scanf("%d", &choice3);
+
+        if(choice3 == 1)
+        {
+            printf("Enter productNo to add to cart: ");
+            scanf("%d", &pNo);
+            for(j=0; j<count1; j++)
+            {
+                if(elec[j].productNo == pNo)
+                  addToCart(elec[j].name, pNo, elec[j].price);
+            }
+        }
+        else
+            menu();
+    }
+    }
 }
 
 void clothing()
@@ -451,6 +651,16 @@ void displayCart()
 }
 
 void addToCart()
+{
+
+}
+
+void sort1()
+{
+
+}
+
+void sort2()
 {
 
 }
