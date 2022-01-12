@@ -9,7 +9,8 @@ typedef struct Electronics
     float price;
     char brand[10];
     float rating;
-    char extra[20];
+    char extra[30];
+    int type;
 }EA;
 
 EA elec[100];
@@ -25,6 +26,7 @@ typedef struct Clothing
     float rating;
     char size[5];
     char user[5];
+    int type;
 }CA;
 
 CA cloth[100];
@@ -39,6 +41,7 @@ typedef struct Furniture
     char brand[10];
     float rating;
     char size[5];
+    int type;
 }FN;
 
 FN furn[100];
@@ -53,6 +56,7 @@ typedef struct Sports
     char brand[10];
     float rating;
     char size[5];
+    int type;
 }SF;
 
 SF sport[100];
@@ -68,6 +72,7 @@ typedef struct Healthcare
     float rating;
     char size[5];
     char extra[20];
+    int type;
 }HC;
 
 HC heal[100];
@@ -82,6 +87,7 @@ typedef struct Grocery
     float rating;
     char quantity[5];
     char extra[20];
+    int type;
 }GR;
 
 GR groc[100];
@@ -139,7 +145,7 @@ void load_from_file()
     // Until the end of the file, read all the file data
     while(!feof(fp1))
     {
-        fscanf(fp1,"%[^\n]s%[^\n]d%[^\n]f%[^\n]s%[^\n]f%[^\n]s", elec[count1].name, &elec[count1].productNo, &elec[count1].price, elec[count1].brand, &elec[count1].rating, elec[count1].extra );
+        fscanf(fp1,"%[^\n]s%[^\n]d%[^\n]f%[^\n]s%[^\n]f%[^\n]s%[^\n]d", elec[count1].name, &elec[count1].productNo, &elec[count1].price, elec[count1].brand, &elec[count1].rating, elec[count1].extra, &elec[count1].type );
         count1 ++;
     }
     count1 --;
@@ -160,7 +166,7 @@ void load_from_file()
     // Until the end of the file, read all the file data
     while(!feof(fp2))
     {
-        fscanf(fp2,"%[^\n]s%[^\n]d%[^\n]f%[^\n]s%[^\n]s%[^\n]f%[^\n]s%[^\n]s", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user);
+        fscanf(fp2,"%[^\n]s%[^\n]d%[^\n]f%[^\n]s%[^\n]s%[^\n]f%[^\n]s%[^\n]s%[^\n]d", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user, &cloth[count2].type );
         count2 ++;
     }
     count2 --;
@@ -181,7 +187,7 @@ void load_from_file()
     // Until the end of the file, read all the file data
     while(!feof(fp3))
     {
-        fscanf(fp3,"%[^\n]s%[^\n]d%[^\n]f%[^\n]s%[^\n]s%[^\n]f%[^\n]s", furn[count3].name, &furn[count3].productNo, &furn[count3].price, furn[count3].color, furn[count3].brand, &furn[count3].rating, furn[count3].size);
+        fscanf(fp3,"%[^\n]s%[^\n]d%[^\n]f%[^\n]s%[^\n]s%[^\n]f%[^\n]s%[^\n]d", furn[count3].name, &furn[count3].productNo, &furn[count3].price, furn[count3].color, furn[count3].brand, &furn[count3].rating, furn[count3].size, &furn[count3].type );
         count3 ++;
     }
     count3 --;
@@ -202,7 +208,7 @@ void load_from_file()
     // Until the end of the file, read all the file data
     while(!feof(fp4))
     {
-        fscanf(fp4,"%[^\n]s%[^\n]d%[^\n]f%[^\n]s%[^\n]s%[^\n]f%[^\n]s", sport[count4].name, &sport[count4].productNo, &sport[count4].price, sport[count4].color, sport[count4].brand, &sport[count4].rating, sport[count4].size);
+        fscanf(fp4,"%[^\n]s%[^\n]d%[^\n]f%[^\n]s%[^\n]s%[^\n]f%[^\n]s%[^\n]d", sport[count4].name, &sport[count4].productNo, &sport[count4].price, sport[count4].color, sport[count4].brand, &sport[count4].rating, sport[count4].size, sport[count4].type );
         count4 ++;
     }
     count4 --;
@@ -223,7 +229,7 @@ void load_from_file()
     // Until the end of the file, read all the file data
     while(!feof(fp5))
     {
-        fscanf(fp5,"%[^\n]s%[^\n]d%[^\n]f%[^\n]s%[^\n]s%[^\n]f%[^\n]s%[^\n]s", heal[count5].name, &heal[count5].productNo, &heal[count5].price, heal[count5].color, heal[count5].brand, &heal[count5].rating, heal[count5].size, heal[count5].extra);
+        fscanf(fp5,"%[^\n]s%[^\n]d%[^\n]f%[^\n]s%[^\n]s%[^\n]f%[^\n]s%[^\n]s%[^\n]d", heal[count5].name, &heal[count5].productNo, &heal[count5].price, heal[count5].color, heal[count5].brand, &heal[count5].rating, heal[count5].size, heal[count5].extra, heal[count5].type );
         count5 ++;
     }
     count5 --;
@@ -244,7 +250,7 @@ void load_from_file()
     // Until the end of the file, read all the file data
     while(!feof(fp6))
     {
-        fscanf(fp6,"%[^\n]s%[^\n]d%[^\n]f%[^\n]s%[^\n]f%[^\n]s%[^\n]s", groc[count6].name, &groc[count6].productNo, &groc[count6].price, groc[count6].brand, &groc[count6].rating, groc[count6].quantity, groc[count6].extra);
+        fscanf(fp6,"%[^\n]s%[^\n]d%[^\n]f%[^\n]s%[^\n]f%[^\n]s%[^\n]s%[^\n]d", groc[count6].name, &groc[count6].productNo, &groc[count6].price, groc[count6].brand, &groc[count6].rating, groc[count6].quantity, groc[count6].extra, &groc[count6].type);
         count6 ++;
     }
     count6 --;
@@ -293,7 +299,6 @@ void menu()
                         case 8:
                                         displayCart();
                                         break;
-                        
                         case 9:
                                         exit(0);
                                         break;
@@ -306,7 +311,42 @@ void menu()
 
 void electronics()
 {
+    int choice;
+    printf("----------Sub-Categories--------");
+    printf("\n1. Laptops and Desktops");
+    printf("\n2. Headphones and Speakers");
+    printf("\n3. Mobiles");
+    printf("\n4. Gaming accessories");
+    printf("\n5. Styling devices");
+    printf("\n6. Main menu");
+    printf("\nEnter your choice: ");
+    scanf("%d", &choice);
+    if( choice == 1)
+    {
 
+    }
+
+    else if( choice == 2)
+    {
+        
+    }
+
+    else if( choice == 3)
+    {
+        
+    }
+
+    else if( choice == 4)
+    {
+        
+    }
+    else if( choice == 5)
+    {
+        
+    }
+    
+    else
+        menu();
 }
 
 void clothing()
