@@ -118,6 +118,8 @@ void grocery();
 void search();
 void displayCart();
 void addToCart();
+void sort1(); 
+void sort2();
 
 int main()
 {
@@ -311,7 +313,10 @@ void menu()
 
 void electronics()
 {
-    int choice;
+    int choice, i, j, choice1, choice2, pNo;
+    float pr1, pr2;
+    char bName[10];
+
     printf("----------Sub-Categories--------");
     printf("\n1. Laptops and Desktops");
     printf("\n2. Headphones and Speakers");
@@ -321,8 +326,69 @@ void electronics()
     printf("\n6. Main menu");
     printf("\nEnter your choice: ");
     scanf("%d", &choice);
+
+    printf("--------Sorting Criteria--------");
+    printf("\n1. Latest Arrival");
+    printf("\n2. Review");
+    printf("\n3. None");
+    printf("\nEnter choice: ");
+    scanf("%d", choice1);
+
+    printf("-------Filter------");
+    printf("\n1. Brand");
+    printf("\n2. Price Range");
+    printf("\n3. None");
+    printf("\nEnter choice: ");
+    scanf("%d", choice2);
+
+    if( choice1 == 1)
+    {
+        sort1(elec[], elec[].productNo);
+    }
+
+    else if( choice1 == 2)
+    {
+        sort2(elec[], elec[].rating);
+    }
+
+    if( choice2 == 1)
+    {
+        printf("Enter the brand name: ");
+        scanf("%s", bName);
+    }
+    
+    else if( choice2 == 2)
+    {
+        printf("Enter the price range: ");
+        scanf("%f %f", &pr1, &pr2);
+    }
+
+    else()
+    
     if( choice == 1)
     {
+        for(i=0; i<count1; i++)
+        {
+            if(elec[i].type == 1)
+            {
+                printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", elec[count1].name, elec[count1].productNo, elec[count1].price, elec[count1].brand, elec[count1].rating, elec[count1].extra );
+            }
+        }
+        printf("Press 1 to add product to cart, 0 for main menu");
+        scanf("%d", &choice4);
+        if(choice1 == 1)
+        {
+            printf("Enter productNo to add to cart: ");
+            scanf("%d", &pNo);
+            for(j=0; j<count1; j++)
+            {
+                if(elec[j].productNo == pNo)
+                  addToCart(elec[j].name, pNo, elec[j].price);
+            }
+        }
+
+        else
+            menu();
 
     }
 
