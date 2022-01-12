@@ -55,7 +55,7 @@ typedef struct Sports
     char color[5];
     char brand[10];
     float rating;
-    char size[5];
+    char extra[25];
     int type;
 }SF;
 
@@ -70,8 +70,6 @@ typedef struct Healthcare
     char color[5];
     char brand[10];
     float rating;
-    char size[5];
-    char extra[20];
     int type;
 }HC;
 
@@ -210,7 +208,7 @@ void load_from_file()
     // Until the end of the file, read all the file data
     while(!feof(fp4))
     {
-        fscanf(fp4,"%[^\n]s%[^\n]d%[^\n]f%[^\n]s%[^\n]s%[^\n]f%[^\n]s%[^\n]d", sport[count4].name, &sport[count4].productNo, &sport[count4].price, sport[count4].color, sport[count4].brand, &sport[count4].rating, sport[count4].size, sport[count4].type );
+        fscanf(fp4,"%[^\n]s%[^\n]d%[^\n]f%[^\n]s%[^\n]s%[^\n]f%[^\n]s%[^\n]d", sport[count4].name, &sport[count4].productNo, &sport[count4].price, sport[count4].color, sport[count4].brand, &sport[count4].rating, sport[count4].size, &sport[count4].type );
         count4 ++;
     }
     count4 --;
@@ -231,7 +229,7 @@ void load_from_file()
     // Until the end of the file, read all the file data
     while(!feof(fp5))
     {
-        fscanf(fp5,"%[^\n]s%[^\n]d%[^\n]f%[^\n]s%[^\n]s%[^\n]f%[^\n]s%[^\n]s%[^\n]d", heal[count5].name, &heal[count5].productNo, &heal[count5].price, heal[count5].color, heal[count5].brand, &heal[count5].rating, heal[count5].size, heal[count5].extra, heal[count5].type );
+        fscanf(fp5,"%[^\n]s%[^\n]d%[^\n]f%[^\n]s%[^\n]s%[^\n]f%[^\n]d", heal[count5].name, &heal[count5].productNo, &heal[count5].price, heal[count5].color, heal[count5].brand, &heal[count5].rating, &heal[count5].type );
         count5 ++;
     }
     count5 --;
@@ -664,3 +662,4 @@ void sort2()
 {
 
 }
+
