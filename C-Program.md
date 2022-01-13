@@ -1627,12 +1627,7 @@ void grocery()
 void search()
 {
 char input[50],t[300],p[50];  
-    searchlist productname elec[i],productnamme
-    search feed product namespacepriority beda
-    ed badlu elec
-    global badlu count
-  
-    int i=0,num=0,j,k,flag,z=0;
+int i=0,num=0,j,k,flag,z=0;
         printf("\nEnter the input : ");
         scanf("%[^\n]s",input);
         while(input[i]!='\0')
@@ -1711,28 +1706,6 @@ char input[50],t[300],p[50];
     }
 
     return 0;
-}
-
-}
-
-void displayCart()
-{
-
-}
-
-void addToCart()
-{
-
-}
-
-void sort1()
-{
-
-}
-
-void sort2()
-{
-
 }
 
 
