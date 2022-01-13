@@ -1038,7 +1038,7 @@ void furniture()
 
     int choice, i, j, choice1, choice2, choice3, pNo;
     float pr1, pr2;
-    char bName[10];
+    char bName[10],color[10];
 
     printf("----------Sub-Categories--------");
     printf("\n1. Mattresses");
@@ -1065,7 +1065,8 @@ void furniture()
     printf("-------Filter------");
     printf("\n1. Brand");
     printf("\n2. Price Range");
-    printf("\n3. None");
+    printf("\n3. color");
+    printf("\n4. None");
     printf("\nEnter choice: ");
     scanf("%d", choice2);
 
@@ -1078,7 +1079,7 @@ void furniture()
     {
         sort2(furn[], furn[].rating);
     }
-
+     
     else
         exit(0);
 
@@ -1092,6 +1093,11 @@ void furniture()
     {
         printf("Enter the price range: ");
         scanf("%f %f", &pr1, &pr2);
+    }
+    else if( choice2 == 3)
+    {
+        printf("Enter the color: ");
+        scanf("%s",color);
     }
 
     else
@@ -1117,7 +1123,15 @@ void furniture()
             }
 
         }
+          else if(choice2 == 3)
+        {
+            for(i=0; i<count1; i++)
+            {
+               if( furn[i].type == 1 && furn[i].color==color)
+                printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].brand, furn[count1].rating, furn[count1].extra );
+            }
 
+        }
         else
         {
             for(i=0; i<count1; i++)
@@ -1148,7 +1162,15 @@ void furniture()
             }
 
         }
+         else if(choice2 == 3)
+        {
+            for(i=0; i<count1; i++)
+            {
+               if( furn[i].type == 1 && furn[i].color==color)
+                printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].brand, furn[count1].rating, furn[count1].extra );
+            }
 
+        }
         else
         {
             for(i=0; i<count1; i++)
@@ -1179,7 +1201,15 @@ void furniture()
             }
 
         }
+     else if(choice2 == 3)
+        {
+            for(i=0; i<count1; i++)
+            {
+               if( furn[i].type == 1 && furn[i].color==color)
+                printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].brand, furn[count1].rating, furn[count1].extra );
+            }
 
+        }
         else
         {
             for(i=0; i<count1; i++)
@@ -1192,7 +1222,7 @@ void furniture()
 
     else if( choice == 4)
     {
-        if( choice2 == 4)
+        if( choice2 == 1)
         {
             for(i=0; i<count1; i++)
             {
@@ -1206,6 +1236,15 @@ void furniture()
             for(i=0; i<count1; i++)
             {
                if( furn[i].type == 4 && furn[i].price > pr1 && furn[i].price < pr2)
+                printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].brand, furn[count1].rating, furn[count1].extra );
+            }
+
+        }
+        else if(choice2 == 3)
+        {
+            for(i=0; i<count1; i++)
+            {
+               if( furn[i].type == 1 && furn[i].color==color)
                 printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].brand, furn[count1].rating, furn[count1].extra );
             }
 
@@ -1237,6 +1276,15 @@ void furniture()
             for(i=0; i<count1; i++)
             {
                if( furn[i].type == 5 && furn[i].price > pr1 && furn[i].price < pr2)
+                printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].brand, furn[count1].rating, furn[count1].extra );
+            }
+
+        }
+        else if(choice2 == 3)
+        {
+            for(i=0; i<count1; i++)
+            {
+               if( furn[i].type == 1 && furn[i].color==color)
                 printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].brand, furn[count1].rating, furn[count1].extra );
             }
 
@@ -1578,6 +1626,92 @@ void grocery()
 
 void search()
 {
+char input[50],t[300],p[50];  
+    searchlist productname elec[i],productnamme
+    search feed product namespacepriority beda
+    ed badlu elec
+    global badlu count
+  
+    int i=0,num=0,j,k,flag,z=0;
+        printf("\nEnter the input : ");
+        scanf("%[^\n]s",input);
+        while(input[i]!='\0')
+        {
+           if(input[i]==' ')
+                num++;
+           i++;
+        }
+        for(i=0;i < count1;i++)
+        {
+            flag=0;
+            t_size = strlen(elec[i].name);
+            p_size = strlen(input);
+            for(j=0;j<t_size-p_size;j++)
+            {
+                    k=0;
+                    while((k < p_size) && (input[k]==(elec[i].name)[j+k]))
+                    {
+                        k=k+1;
+                    }
+                    if(k == p_size)
+                    {
+                        strcpy(result[z].name,elec[i].name);
+                        z++;
+                        break;
+                    }
+
+            }
+
+        }
+        z--;
+        printf("\n\n");
+        if(z==-1)
+        {
+            printf("\n NOT FOUND\n");
+        }
+
+    printf("\n\nRESULTS :\n");
+    for(i=0;i<=z;i++)
+    {
+        printf("%d\t%s\n",result[i].name);
+    }
+ for(i=0;i < count2;i++)
+        {
+            flag=0;
+            t_size = strlen(cloth[i].name);
+            p_size = strlen(input);
+            for(j=0;j<t_size-p_size;j++)
+            {
+                    k=0;
+                    while((k < p_size) && (input[k]==(cloth[i].name)[j+k]))
+                    {
+                        k=k+1;
+                    }
+                    if(k == p_size)
+                    {
+                        strcpy(result[z].name,cloth[i].name);
+                        z++;
+                        break;
+                    }
+
+            }
+
+        }
+        z--;
+        printf("\n\n");
+        if(z==-1)
+        {
+            printf("\n NOT FOUND\n");
+        }
+
+    printf("\n\nRESULTS :\n");
+    for(i=0;i<=z;i++)
+    {
+        printf("%d\t%s\n",result[i].name);
+    }
+
+    return 0;
+}
 
 }
 
