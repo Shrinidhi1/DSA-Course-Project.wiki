@@ -1627,7 +1627,7 @@ void grocery()
 void search()
 {
 char input[50],t[300],p[50];  
-int i=0,num=0,j,k,flag,z=0;
+int i=0,num=0,j,k,flag,z1=0,z2=0,z3=0,z4=0,z5=0,z6=0;
         printf("\nEnter the input : ");
         scanf("%[^\n]s",input);
         while(input[i]!='\0')
@@ -1639,74 +1639,230 @@ int i=0,num=0,j,k,flag,z=0;
         for(i=0;i < count1;i++)
         {
             flag=0;
-            t_size = strlen(elec[i].name);
-            p_size = strlen(input);
-            for(j=0;j<t_size-p_size;j++)
+            t_size1 = strlen(elec[i].name);
+            p_size1 = strlen(input);
+            for(j=0;j<t_size1-p_size1;j++)
             {
                     k=0;
-                    while((k < p_size) && (input[k]==(elec[i].name)[j+k]))
+                    while((k < p_size1) && (input[k]==(elec[i].name)[j+k]))
                     {
                         k=k+1;
                     }
-                    if(k == p_size)
+                    if(k == p_size1)
                     {
-                        strcpy(result[z].name,elec[i].name);
-                        z++;
+                        strcpy(result[z1].name,elec[i].name);
+                        z1++;
                         break;
                     }
 
             }
 
         }
-        z--;
+        z1--;
         printf("\n\n");
-        if(z==-1)
+        if(z1==-1)
         {
             printf("\n NOT FOUND\n");
         }
 
     printf("\n\nRESULTS :\n");
-    for(i=0;i<=z;i++)
+    for(i=0;i<=z1;i++)
     {
-        printf("%d\t%s\n",result[i].name);
+        printf("%s\n",result[i].name);
     }
  for(i=0;i < count2;i++)
         {
             flag=0;
-            t_size = strlen(cloth[i].name);
-            p_size = strlen(input);
-            for(j=0;j<t_size-p_size;j++)
+            t_size2 = strlen(cloth[i].name);
+            p_size2 = strlen(input);
+            for(j=0;j<t_size2-p_size2;j++)
             {
                     k=0;
-                    while((k < p_size) && (input[k]==(cloth[i].name)[j+k]))
+                    while((k < p_size2) && (input[k]==(cloth[i].name)[j+k]))
                     {
                         k=k+1;
                     }
                     if(k == p_size)
                     {
-                        strcpy(result[z].name,cloth[i].name);
-                        z++;
+                        strcpy(result[z2].name,cloth[i].name);
+                        z2++;
                         break;
                     }
 
             }
 
         }
-        z--;
+        z2--;
         printf("\n\n");
-        if(z==-1)
+        if(z2==-1)
         {
             printf("\n NOT FOUND\n");
         }
 
     printf("\n\nRESULTS :\n");
-    for(i=0;i<=z;i++)
+    for(i=0;i<=z2;i++)
     {
-        printf("%d\t%s\n",result[i].name);
+        printf("%s\n",result[i].name);
+    }
+      
+  for(i=0;i < count3;i++)
+        {
+            flag=0;
+            t_size3 = strlen(furn[i].name);
+            p_size3 = strlen(input);
+            for(j=0;j<t_size3-p_size3;j++)
+            {
+                    k=0;
+                    while((k < p_size3) && (input[k]==(furn[i].name)[j+k]))
+                    {
+                        k=k+1;
+                    }
+                    if(k == p_size3)
+                    {
+                        strcpy(result[z3].name,furn[i].name);
+                        z3++;
+                        break;
+                    }
+
+            }
+
+        }
+        z3--;
+        printf("\n\n");
+        if(z3==-1)
+        {
+            printf("\n NOT FOUND\n");
+        }
+
+    printf("\n\nRESULTS :\n");
+    for(i=0;i<=z3;i++)
+    {
+        printf("%s\n",result[i].name);
+    }
+      for(i=0;i < count4;i++)
+        {
+            flag=0;
+            t_size4 = strlen(sport[i].name);
+            p_size4 = strlen(input);
+            for(j=0;j<t_size4-p_size4;j++)
+            {
+                    k=0;
+                    while((k < p_size4) && (input[k]==(furn[i].name)[j+k]))
+                    {
+                        k=k+1;
+                    }
+                    if(k == p_size4)
+                    {
+                        strcpy(result[z4].name,furn[i].name);
+                        z4++;
+                        break;
+                    }
+
+            }
+
+        }
+        z4--;
+        printf("\n\n");
+        if(z4==-1)
+        {
+            printf("\n NOT FOUND\n");
+        }
+
+    printf("\n\nRESULTS :\n");
+    for(i=0;i<=z4;i++)
+    {
+        printf("%s\n",result[i].name);
+    }
+      for(i=0;i < count5;i++)
+        {
+            flag=0;
+            t_size5 = strlen(heal[i].name);
+            p_size5 = strlen(input);
+            for(j=0;j<t_size5-p_size5;j++)
+            {
+                    k=0;
+                    while((k < p_size5) && (input[k]==(heal[i].name)[j+k]))
+                    {
+                        k=k+1;
+                    }
+                    if(k == p_size5)
+                    {
+                        strcpy(result[z5].name,heal[i].name);
+                        z5++;
+                        break;
+                    }
+
+            }
+
+        }
+        z5--;
+        printf("\n\n");
+        if(z5==-1)
+        {
+            printf("\n NOT FOUND\n");
+        }
+
+    printf("\n\nRESULTS :\n");
+    for(i=0;i<=z5;i++)
+    {
+        printf("%s\n",result[i].name);
+    }
+      for(i=0;i < count6;i++)
+        {
+            flag=0;
+            t_size6 = strlen(groc[i].name);
+            p_size6 = strlen(input);
+            for(j=0;j<t_size6-p_size6;j++)
+            {
+                    k=0;
+                    while((k < p_size6) && (input[k]==(groc[i].name)[j+k]))
+                    {
+                        k=k+1;
+                    }
+                    if(k == p_size6)
+                    {
+                        strcpy(result[z6].name,groc[i].name);
+                        z6++;
+                        break;
+                    }
+
+            }
+
+        }
+        z6--;
+        printf("\n\n");
+        if(z6==-1)
+        {
+            printf("\n NOT FOUND\n");
+        }
+
+    printf("\n\nRESULTS :\n");
+    for(i=0;i<=z6;i++)
+    {
+        printf("%s\n",result[i].name);
     }
 
     return 0;
 }
 
+}
 
+void displayCart()
+{
 
+}
+
+void addToCart()
+{
+
+}
+
+void sort1()
+{
+
+}
+
+void sort2()
+{
+
+}
