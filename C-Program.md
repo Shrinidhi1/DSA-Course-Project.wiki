@@ -121,9 +121,6 @@ void furniture();
 void sports();
 void healthcare();
 void grocery();
-void search();
-void displayCart();
-void addToCart(char *, int, float, char *);
 void swap_elec(EA *x,EA *y);
 void sort_elec1(EA a[], int);
 void sort_elec2(EA a[], int);
@@ -142,6 +139,10 @@ void sort_heal2(HC a[], int);
 void swap_groc(GR *x,GR *y);
 void sort_groc1(GR a[], int);
 void sort_groc2(GR a[], int);
+void search();
+void displayCart();
+void addToCart(char *, int, float, char *);
+void display();
 
 int main()
 {
@@ -2227,306 +2228,6 @@ void grocery()
     }
 }
 
-void search()
-{
-    char input[50], t[300], p[50];  
-    int i=0, num=0, j, k, flag, z1=0, z2=0, z3=0, z4=0, z5=0, z6=0;
-    int t_size1, t_size2, t_size3, t_size4, t_size5, t_size6, p_size;
-    printf("\nEnter the product name : ");
-    scanf("%[^\n]s", input);
-
-    for(i=0;i <= count1;i++)
-    {
-        flag = 0;
-        t_size1 = strlen(elec[i].name);
-        p_size = strlen(input);
-        for(j=0; j < t_size1 - p_size; j++)
-        {
-            k=0;
-            while((k < p_size) && (input[k] == (elec[i].name)[j+k]))
-            {
-                k=k+1;
-            }
-            if(k == p_size)
-            {
-                strcpy(found1[z1].name, elec[i].name);
-                found1[z1].productNo = elec[i].productNo;
-                found1[z1].price = elec[i].price;
-                strcpy(found1[z1].brand, elec[i].brand);
-                found1[z1].rating = elec[i].rating;
-                strcpy(found1[z1].extra, found1[z1].extra);
-                z1++;
-                break;
-            }
-        }
-    }
-    z1--;
-    printf("\n\n");
-
-    if(z1==-1)
-    {
-        exit(0);
-    }
-
-    printf("\n\nRESULTS :\n");
-    for(i=0; i <= z1; i++)
-    {
-        printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", found1[z1].name, found1[z1].productNo, found1[z1].price, found1[z1].brand, found1[z1].rating, found1[z1].extra );
-    }
-
-    for(i=0; i <= count2; i++)
-    {
-        flag =0;
-        t_size2 = strlen(cloth[i].name);
-        for(j=0; j< t_size2 - p_size; j++)
-        {
-            k=0;
-            while((k < p_size) && (input[k] == (cloth[i].name)[j+k]))
-            {
-                k = k + 1;
-            }
-            if(k == p_size)
-            {
-                strcpy(found2[z2].name, cloth[i].name);
-                found2[z2].productNo = cloth[i].productNo;
-                found2[z2].price = cloth[i].price;
-                strcpy(found2[z2].color, cloth[i].color);
-                strcpy(found2[z2].brand, cloth[i].brand);
-                found2[z2].rating = cloth[i].rating;
-                strcpy(found2[z2].size, cloth[i].size);
-                strcpy(found2[z2].user, cloth[i].user);
-                z2++;
-                break;
-            }
-        }
-    }
-    z2--;
-    printf("\n\n");
-    if(z2==-1)
-    {
-        exit(0);
-    }
-
-    printf("\n\nRESULTS :\n");
-    for(i=0; i <= z2; i++)
-    {
-        printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", found2[z2].name, found2[z2].productNo, found2[z2].price, found2[z2].color, found2[z2].brand, found2[z2].rating, found2[z2].size, found2[z2].user );
-    }
-      
-    for(i=0; i <= count3; i++)
-    {
-        flag=0;
-        t_size3 = strlen(furn[i].name);
-        for(j=0; j< t_size3 -p_size; j++)
-        {
-            k=0;
-            while((k < p_size) && (input[k] == (furn[i].name)[j+k]))
-            {
-                k=k+1;
-            }
-            if(k == p_size)
-            {
-                strcpy(found3[z3].name, furn[i].name);
-                found3[z3].productNo = furn[i].productNo;
-                found3[z3].price = furn[i].price;
-                strcpy(found3[z3].color, furn[i].color);
-                strcpy(found3[z3].brand, furn[i].brand);
-                found3[z3].rating = furn[i].rating;
-                strcpy(found3[z3].size, furn[i].size);
-                z3++;
-                break;
-            }
-        }
-    }
-    z3--;
-    printf("\n\n");
-    if(z3==-1)
-    {
-        exit(0);
-    }
-
-    printf("\n\nRESULTS :\n");
-    for(i=0; i <= z3; i++)
-    {
-        printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", found3[z3].name, found3[z3].productNo, found3[z3].price, found3[z3].color, found3[z3].brand, found3[z3].rating, found3[z3].size );
-    }
-
-    for(i=0;i <= count4;i++)
-    {
-        flag=0;
-        t_size4 = strlen(sport[i].name);
-        for(j=0; j< t_size4 - p_size; j++)
-        {
-            k=0;
-            while((k < p_size) && (input[k] == (sport[i].name)[j+k]))
-            {
-                k=k+1;
-            }
-            if(k == p_size)
-            {
-                strcpy(found4[z4].name, sport[i].name);
-                found4[z4].productNo = sport[i].productNo;
-                found4[z4].price = sport[i].price;
-                strcpy(found4[z4].color, sport[i].color);
-                strcpy(found4[z4].brand, sport[i].brand);
-                found4[z4].rating = sport[i].rating;
-                strcpy(found4[z4].extra, sport[i].extra);                
-                z4++;
-                break;
-            }
-        }
-    }
-    z4--;
-    printf("\n\n");
-    if(z4==-1)
-    {
-        exit(0);
-    }
-
-    printf("\n\nRESULTS :\n");
-    for(i=0; i <= z4; i++)
-    {
-        printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nInfo: %s\n", found4[z4].name, found4[z4].productNo, found4[z4].price, found4[z4].color, found4[z4].brand, found4[z4].rating, found4[z4].extra );
-    }
-
-    for(i=0; i <= count5; i++)
-    {
-        flag=0;
-        t_size5 = strlen(heal[i].name);
-        for(j=0; j< t_size5 - p_size; j++)
-        {
-            k=0;
-            while((k < p_size) && (input[k] == (heal[i].name)[j+k]))
-            {
-                k=k+1;
-            }
-            if(k == p_size)
-            {
-                strcpy(found5[z5].name, heal[i].name);
-                found5[z5].productNo = heal[i].productNo;
-                found5[z5].price = heal[i].price;
-                strcpy(found5[z5].color, heal[i].color);
-                strcpy(found5[z5].brand, heal[i].brand);
-                found5[z5].rating = heal[i].rating;
-                z5++;
-                break;
-            }
-        }
-    }
-    z5--;
-    printf("\n\n");
-    if(z5==-1)
-    {
-        exit(0);
-    }
-
-    printf("\n\nRESULTS :\n");
-    for(i=0;i <= z5;i++)
-    {
-        printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\n", found5[z5].name, found5[z5].productNo, found5[z5].price, found5[z5].color, found5[z5].brand, found5[z5].rating );
-    }
-    for(i=0;i < count6;i++)
-    {
-        flag=0;
-        t_size6 = strlen(groc[i].name);
-        for(j=0;j< t_size6 - p_size; j++)
-        {
-            k=0;
-            while((k < p_size) && (input[k]==(groc[i].name)[j+k]))
-            {
-                k=k+1;
-            }
-            if(k == p_size)
-            {
-                strcpy(found6[z6].name, groc[i].name);
-                found6[z6].productNo = groc[i].productNo;
-                found6[z6].price = groc[i].price;
-                strcpy(found6[z6].brand, groc[i].brand);
-                found6[z6].rating = groc[i].rating;
-                strcpy(found6[z6].quantity, groc[i].quantity);
-                z6++;
-                break;
-            }
-        }
-    }
-    z6--;
-    printf("\n\n");
-    if(z6 == -1)
-    {
-        exit(0);
-    }
-
-    printf("\n\nRESULTS :\n");
-    for(i=0; i<= z6; i++)
-    {
-        printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nQuantity: %s\n", found6[z6].name, found6[z6].productNo, found6[z6].price, found6[z6].brand, found6[z6].rating, found6[z6].quantity );
-    }
-
-    if( z1 == -1 && z2 == -1 && z3 == -1 && z4 == -1 && z5 == -1 && z6 == -1 )
-    {
-        printf("\nNO RESULTS\n");
-    }
-}
-
-void displayCart()
-{
-    CART *ptr;
-    if(start == NULL)
-    {
-        printf("\nCart is empty");
-        return;
-    }
-    else
-    {
-        ptr = start;
-        printf("\nThe List elements are");
-        while(ptr!=NULL)
-        {
-            printf("\n%s",ptr->productName);
-            printf("\n%d",ptr->productNo);
-            printf("\n%f",ptr->price);
-            ptr=ptr->next ;
-        }
-    }
-}
-
-void addToCart(char name[20], int pNo, float price, char brand[15])
-{
-    CART *temp,*ptr;
-    temp = (CART *) malloc(sizeof(CART *));
-    int item;     
-    if(ptr == NULL)  
-    {  
-        printf("\nOVERFLOW");     
-    }  
-    else  
-    {  
-        strcpy(ptr->productName, name);
-        ptr->productNo = pNo;
-        ptr->price = price; 
-        strcpy(ptr->brand, brand);
-
-        if(start == NULL)  
-        {  
-            ptr -> next = NULL;  
-            start = ptr;  
-            printf("\nNode inserted");  
-        }  
-        else  
-        {  
-            temp = start;  
-            while (temp -> next != NULL)  
-            {  
-                temp = temp -> next;  
-            }  
-            temp->next = ptr;  
-            ptr->next = NULL;  
-            printf("\nNode inserted");  
-          
-        }  
-    }  
-}
-
 void sort_elec1(EA a[], int count)
 {
     int i, j, max, index;
@@ -3028,4 +2729,444 @@ void sort_groc2(GR a[], int count)
         strcpy(a[index].quantity,temp.quantity);
         a[index].type=temp.type;
     }
+}
+
+void search()
+{
+    char input[50], t[300], p[50];  
+    int i=0, num=0, j, k, flag, z1=0, z2=0, z3=0, z4=0, z5=0, z6=0, pNo, choice;
+    int t_size1, t_size2, t_size3, t_size4, t_size5, t_size6, p_size;
+    printf("\nEnter the product name : ");
+    scanf("%[^\n]s", input);
+
+    for(i=0;i <= count1;i++)
+    {
+        flag = 0;
+        t_size1 = strlen(elec[i].name);
+        p_size = strlen(input);
+        for(j=0; j < t_size1 - p_size; j++)
+        {
+            k=0;
+            while((k < p_size) && (input[k] == (elec[i].name)[j+k]))
+            {
+                k=k+1;
+            }
+            if(k == p_size)
+            {
+                strcpy(found1[z1].name, elec[i].name);
+                found1[z1].productNo = elec[i].productNo;
+                found1[z1].price = elec[i].price;
+                strcpy(found1[z1].brand, elec[i].brand);
+                found1[z1].rating = elec[i].rating;
+                strcpy(found1[z1].extra, found1[z1].extra);
+                z1++;
+                break;
+            }
+        }
+    }
+    z1--;
+    printf("\n\n");
+
+    if(z1==-1)
+    {
+        exit(0);
+    }
+
+    else
+    {
+    printf("\n\nRESULTS :\n");
+    for(i=0; i <= z1; i++)
+    {
+        printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", found1[z1].name, found1[z1].productNo, found1[z1].price, found1[z1].brand, found1[z1].rating, found1[z1].extra );
+    }
+
+    printf("Press 1 to add product to cart, 0 for main menu");
+    scanf("%d", &choice);
+
+    if(choice == 1)
+    {
+        printf("Enter productNo to add to cart: ");
+        scanf("%d", &pNo);
+        for(j=0; j<= z1; j++)
+        {
+            if(found1[j].productNo == pNo)
+            addToCart(found1[j].name, pNo, found1[j].price, found1[j].brand);
+        }
+    }
+
+    else
+        menu();
+    }
+
+    for(i=0; i <= count2; i++)
+    {
+        flag =0;
+        t_size2 = strlen(cloth[i].name);
+        for(j=0; j< t_size2 - p_size; j++)
+        {
+            k=0;
+            while((k < p_size) && (input[k] == (cloth[i].name)[j+k]))
+            {
+                k = k + 1;
+            }
+            if(k == p_size)
+            {
+                strcpy(found2[z2].name, cloth[i].name);
+                found2[z2].productNo = cloth[i].productNo;
+                found2[z2].price = cloth[i].price;
+                strcpy(found2[z2].color, cloth[i].color);
+                strcpy(found2[z2].brand, cloth[i].brand);
+                found2[z2].rating = cloth[i].rating;
+                strcpy(found2[z2].size, cloth[i].size);
+                strcpy(found2[z2].user, cloth[i].user);
+                z2++;
+                break;
+            }
+        }
+    }
+    z2--;
+    printf("\n\n");
+    if(z2==-1)
+    {
+        exit(0);
+    }
+
+    else
+    {
+    printf("\n\nRESULTS :\n");
+    for(i=0; i <= z2; i++)
+    {
+        printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", found2[z2].name, found2[z2].productNo, found2[z2].price, found2[z2].color, found2[z2].brand, found2[z2].rating, found2[z2].size, found2[z2].user );
+    }
+
+    printf("Press 1 to add product to cart, 0 for main menu");
+    scanf("%d", &choice);
+
+    if(choice == 1)
+    {
+        printf("Enter productNo to add to cart: ");
+        scanf("%d", &pNo);
+        for(j=0; j<= z2; j++)
+        {
+            if(found2[j].productNo == pNo)
+            addToCart(found2[j].name, pNo, found2[j].price, found2[j].brand);
+        }
+    }
+
+    else
+        menu();    
+    }
+
+    for(i=0; i <= count3; i++)
+    {
+        flag=0;
+        t_size3 = strlen(furn[i].name);
+        for(j=0; j< t_size3 -p_size; j++)
+        {
+            k=0;
+            while((k < p_size) && (input[k] == (furn[i].name)[j+k]))
+            {
+                k=k+1;
+            }
+            if(k == p_size)
+            {
+                strcpy(found3[z3].name, furn[i].name);
+                found3[z3].productNo = furn[i].productNo;
+                found3[z3].price = furn[i].price;
+                strcpy(found3[z3].color, furn[i].color);
+                strcpy(found3[z3].brand, furn[i].brand);
+                found3[z3].rating = furn[i].rating;
+                strcpy(found3[z3].size, furn[i].size);
+                z3++;
+                break;
+            }
+        }
+    }
+    z3--;
+    printf("\n\n");
+    if(z3==-1)
+    {
+        exit(0);
+    }
+
+    else
+    {
+    printf("\n\nRESULTS :\n");
+    for(i=0; i <= z3; i++)
+    {
+        printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", found3[z3].name, found3[z3].productNo, found3[z3].price, found3[z3].color, found3[z3].brand, found3[z3].rating, found3[z3].size );
+    }
+    printf("Press 1 to add product to cart, 0 for main menu");
+    scanf("%d", &choice);
+
+    if(choice == 1)
+    {
+        printf("Enter productNo to add to cart: ");
+        scanf("%d", &pNo);
+        for(j=0; j<= z3; j++)
+        {
+            if(found3[j].productNo == pNo)
+            addToCart(found3[j].name, pNo, found3[j].price, found3[j].brand);
+        }
+    }
+
+    else
+        menu();
+    }
+    
+    for(i=0;i <= count4;i++)
+    {
+        flag=0;
+        t_size4 = strlen(sport[i].name);
+        for(j=0; j< t_size4 - p_size; j++)
+        {
+            k=0;
+            while((k < p_size) && (input[k] == (sport[i].name)[j+k]))
+            {
+                k=k+1;
+            }
+            if(k == p_size)
+            {
+                strcpy(found4[z4].name, sport[i].name);
+                found4[z4].productNo = sport[i].productNo;
+                found4[z4].price = sport[i].price;
+                strcpy(found4[z4].color, sport[i].color);
+                strcpy(found4[z4].brand, sport[i].brand);
+                found4[z4].rating = sport[i].rating;
+                strcpy(found4[z4].extra, sport[i].extra);                
+                z4++;
+                break;
+            }
+        }
+    }
+    z4--;
+    printf("\n\n");
+    if(z4==-1)
+    {
+        exit(0);
+    }
+
+    else
+    {
+    printf("\n\nRESULTS :\n");
+    for(i=0; i <= z4; i++)
+    {
+        printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nInfo: %s\n", found4[z4].name, found4[z4].productNo, found4[z4].price, found4[z4].color, found4[z4].brand, found4[z4].rating, found4[z4].extra );
+    }
+
+    printf("Press 1 to add product to cart, 0 for main menu");
+    scanf("%d", &choice);
+
+    if(choice == 1)
+    {
+        printf("Enter productNo to add to cart: ");
+        scanf("%d", &pNo);
+        for(j=0; j<= z4; j++)
+        {
+            if(found4[j].productNo == pNo)
+            addToCart(found4[j].name, pNo, found4[j].price, found4[j].brand);
+        }
+    }
+
+    else
+        menu(); 
+    }
+
+    for(i=0; i <= count5; i++)
+    {
+        flag=0;
+        t_size5 = strlen(heal[i].name);
+        for(j=0; j< t_size5 - p_size; j++)
+        {
+            k=0;
+            while((k < p_size) && (input[k] == (heal[i].name)[j+k]))
+            {
+                k=k+1;
+            }
+            if(k == p_size)
+            {
+                strcpy(found5[z5].name, heal[i].name);
+                found5[z5].productNo = heal[i].productNo;
+                found5[z5].price = heal[i].price;
+                strcpy(found5[z5].color, heal[i].color);
+                strcpy(found5[z5].brand, heal[i].brand);
+                found5[z5].rating = heal[i].rating;
+                z5++;
+                break;
+            }
+        }
+    }
+    z5--;
+    printf("\n\n");
+    if(z5==-1)
+    {
+        exit(0);
+    }
+
+    else
+    {
+    printf("\n\nRESULTS :\n");
+    for(i=0; i <= z5; i++)
+    {
+        printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\n", found5[z5].name, found5[z5].productNo, found5[z5].price, found5[z5].color, found5[z5].brand, found5[z5].rating );
+    }
+
+    printf("Press 1 to add product to cart, 0 for main menu");
+    scanf("%d", &choice);
+
+    if(choice == 1)
+    {
+        printf("Enter productNo to add to cart: ");
+        scanf("%d", &pNo);
+        for(j=0; j<= z5; j++)
+        {
+            if(found5[j].productNo == pNo)
+            addToCart(found5[j].name, pNo, found5[j].price, found5[j].brand);
+        }
+    }
+
+    else
+        menu();
+    }
+
+    for(i=0; i <= count6; i++)
+    {
+        flag=0;
+        t_size6 = strlen(groc[i].name);
+        for(j=0; j< t_size6 - p_size; j++)
+        {
+            k=0;
+            while((k < p_size) && (input[k]==(groc[i].name)[j+k]))
+            {
+                k=k+1;
+            }
+            if(k == p_size)
+            {
+                strcpy(found6[z6].name, groc[i].name);
+                found6[z6].productNo = groc[i].productNo;
+                found6[z6].price = groc[i].price;
+                strcpy(found6[z6].brand, groc[i].brand);
+                found6[z6].rating = groc[i].rating;
+                strcpy(found6[z6].quantity, groc[i].quantity);
+                z6++;
+                break;
+            }
+        }
+    }
+    z6--;
+    printf("\n\n");
+    if(z6 == -1)
+    {
+        exit(0);
+    }
+
+    else
+    {
+    printf("\n\nRESULTS :\n");
+    for(i=0; i<= z6; i++)
+    {
+        printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nQuantity: %s\n", found6[z6].name, found6[z6].productNo, found6[z6].price, found6[z6].brand, found6[z6].rating, found6[z6].quantity );
+    }
+
+    printf("Press 1 to add product to cart, 0 for main menu");
+    scanf("%d", &choice);
+
+    if(choice == 1)
+    {
+        printf("Enter productNo to add to cart: ");
+        scanf("%d", &pNo);
+        for(j=0; j<= z6; j++)
+        {
+            if(found6[j].productNo == pNo)
+            addToCart(found6[j].name, pNo, found6[j].price, found6[j].brand);
+        }
+    }
+
+    else
+        menu();
+    }
+
+    if( z1 == -1 && z2 == -1 && z3 == -1 && z4 == -1 && z5 == -1 && z6 == -1 )
+    {
+        printf("\nNO RESULTS\n");
+    }
+}
+
+void displayCart()
+{
+    int choice;
+    CART *ptr;
+    if(start == NULL)
+    {
+        printf("\nCart is empty");
+        return;
+    }
+    else
+    {
+        ptr = start;
+        printf("\nCart products are: ");
+        while(ptr!=NULL)
+        {
+            printf("\nName: %s", ptr->productName);
+            printf("\nPNumber: %d", ptr->productNo);
+            printf("\nPrice: %f", ptr->price);
+            printf("\nBrand: %s", ptr->brand);
+            ptr=ptr->next ;
+        }
+
+        printf("\n To order the products, press 1. To continue shopping, press 0");
+        scanf("%d", &choice);
+
+        if( choice == 1)
+        {
+            discount();
+        }
+
+        else
+        {
+            menu();
+        }
+    }
+}
+
+void addToCart(char name[20], int pNo, float price, char brand[15])
+{
+    CART *temp,*ptr;
+    temp = (CART *) malloc(sizeof(CART *));
+    int item;     
+    if(ptr == NULL)  
+    {  
+        printf("\nOVERFLOW");     
+    }  
+    else  
+    {  
+        strcpy(ptr->productName, name);
+        ptr->productNo = pNo;
+        ptr->price = price; 
+        strcpy(ptr->brand, brand);
+
+        if(start == NULL)  
+        {  
+            ptr -> next = NULL;  
+            start = ptr;  
+            printf("\nNode inserted");  
+        }  
+        else  
+        {  
+            temp = start;  
+            while (temp -> next != NULL)  
+            {  
+                temp = temp -> next;  
+            }  
+            temp->next = ptr;  
+            ptr->next = NULL;  
+            printf("\nNode inserted");  
+          
+        }  
+    }  
+}
+
+void discount()
+{
+
 }
