@@ -13,8 +13,9 @@ typedef struct Electronics
     int type;
 }EA;
 
-EA elec[100];
+EA elec[200];
 int count1 = 0;
+EA found1[100];
 
 typedef struct Clothing
 {
@@ -29,8 +30,9 @@ typedef struct Clothing
     int type;
 }CA;
 
-CA cloth[100];
+CA cloth[200];
 int count2 = 0;
+CA found2[100];
 
 typedef struct Furniture
 {
@@ -44,8 +46,9 @@ typedef struct Furniture
     int type;
 }FN;
 
-FN furn[100];
+FN furn[200];
 int count3 = 0;
+FN found3[100]; 
 
 typedef struct Sports
 {
@@ -59,8 +62,9 @@ typedef struct Sports
     int type;
 }SF;
 
-SF sport[100];
+SF sport[200];
 int count4 = 0;
+SF found4[100];
 
 typedef struct Healthcare
 {
@@ -75,6 +79,7 @@ typedef struct Healthcare
 
 HC heal[100];
 int count5 = 0;
+HC found5[100];
 
 typedef struct Grocery
 {
@@ -89,6 +94,7 @@ typedef struct Grocery
 
 GR groc[100];
 int count6 = 0;
+GR found6[100];
 
 typedef struct discount
 {
@@ -101,6 +107,7 @@ typedef struct cart
     char productName[15];
     int productNo;
     float price;
+    char brand[15];
     struct cart *next;
 }CART;
 
@@ -116,7 +123,7 @@ void healthcare();
 void grocery();
 void search();
 void displayCart();
-void addToCart(char *, int, float);
+void addToCart(char *, int, float, char *);
 void swap_elec(EA *x,EA *y);
 void sort_elec1(EA a[], int);
 void sort_elec2(EA a[], int);
@@ -553,7 +560,7 @@ void electronics()
             for(j=0; j<= count1; j++)
             {
                 if(elec[j].productNo == pNo)
-                  addToCart(elec[j].name, pNo, elec[j].price);
+                  addToCart(elec[j].name, pNo, elec[j].price, elec[j].brand);
             }
         }
         else
@@ -566,7 +573,7 @@ void clothing()
 {
     int choice, i, j, choice1, choice2, choice3, pNo;
     float pr1, pr2;
-    char bName[10], color[10];
+    char bname[10], color[10];
 
     printf("----------Sub-Categories--------");
     printf("\n1. Tops and dresses");
@@ -610,7 +617,7 @@ void clothing()
 
     else if( choice1 == 2)
     {
-        sort_cloth2(cloth[], count2);
+        sort_cloth2(cloth, count2);
     }
 
     else
@@ -619,7 +626,7 @@ void clothing()
     if( choice2 == 1)
     {
         printf("Enter the brand name: ");
-        scanf("%s", bName);
+        scanf("%s", bname);
     }
 
     else if( choice2 == 2)
@@ -644,7 +651,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                 if( cloth[i].type == 1 && cloth[i].brand == bname)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
 
@@ -653,7 +660,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                if( cloth[i].type == 1 && cloth[i].price > pr1 && cloth[i].price < pr2)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
 
         }
@@ -662,7 +669,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                if( cloth[i].type == 1 && cloth[i].color == color)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
 
         }
@@ -672,7 +679,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                 if(cloth[i].type == 1)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
     }
@@ -684,7 +691,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                 if( cloth[i].type == 2 && cloth[i].brand == bname)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
 
@@ -693,7 +700,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                if( cloth[i].type == 2 && cloth[i].price > pr1 && cloth[i].price < pr2)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
 
         }
@@ -702,7 +709,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                if( cloth[i].type == 2 && cloth[i].color==color)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
 
         }
@@ -712,7 +719,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                 if(cloth[i].type == 2)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
     }
@@ -724,7 +731,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                 if( cloth[i].type == 3 && cloth[i].brand == bname)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
 
@@ -733,7 +740,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                if( cloth[i].type == 3 && cloth[i].price > pr1 && cloth[i].price < pr2)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
 
         }
@@ -742,7 +749,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                if( cloth[i].type == 3 && cloth[i].color==color)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
 
         }
@@ -752,7 +759,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                 if(cloth[i].type == 3)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
     }
@@ -764,8 +771,8 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                 if( cloth[i].type == 4 && cloth[i].brand == bname)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
-            }   ,
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+            }   
         }
 
         else if(choice2 == 2)
@@ -773,7 +780,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                if( cloth[i].type == 4 && cloth[i].price > pr1 && cloth[i].price < pr2)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
 
         }
@@ -782,7 +789,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                if( cloth[i].type == 4 && cloth[i].color==color)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
 
         }
@@ -792,7 +799,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                 if(elec[i].type == 4)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
     }
@@ -804,7 +811,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                 if( cloth[i].type == 5 && cloth[i].brand == bname)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
 
@@ -813,7 +820,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                if( cloth[i].type == 5 && cloth[i].price > pr1 && cloth[i].price < pr2)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
 
         }
@@ -823,7 +830,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                if( cloth[i].type == 5 && cloth[i].color==color)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
 
@@ -832,7 +839,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                 if(cloth[i].type == 5)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
     }
@@ -844,7 +851,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                 if( cloth[i].type == 6 && cloth[i].brand == bname)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
 
@@ -853,7 +860,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                if( cloth[i].type == 6 && cloth[i].price > pr1 && cloth[i].price < pr2)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
 
         }
@@ -863,7 +870,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                if( cloth[i].type == 6 && cloth[i].color==color)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
 
@@ -872,7 +879,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                 if(cloth[i].type == 6)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
     }
@@ -884,7 +891,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                 if( cloth[i].type == 7 && cloth[i].brand == bname)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
 
@@ -893,7 +900,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                if( cloth[i].type == 7 && cloth[i].price > pr1 && cloth[i].price < pr2)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
 
         }
@@ -902,7 +909,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                if( cloth[i].type == 7 && cloth[i].color == color)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
 
         }
@@ -912,7 +919,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                 if(cloth[i].type == 7)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
     }
@@ -924,7 +931,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                 if( cloth[i].type == 8 && cloth[i].brand == bname)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
 
@@ -933,7 +940,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                if( cloth[i].type == 8 && cloth[i].price > pr1 && cloth[i].price < pr2)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
 
         }
@@ -943,7 +950,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                if( cloth[i].type == 8 && cloth[i].color == color)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
 
@@ -952,7 +959,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                 if(cloth[i].type == 8)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
     }
@@ -964,7 +971,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                 if( cloth[i].type == 9 && cloth[i].brand == bname)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
 
@@ -973,7 +980,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                if( cloth[i].type == 9 && cloth[i].price > pr1 && cloth[i].price < pr2)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
 
@@ -982,7 +989,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                if( cloth[i].type == 9 && cloth[i].color==color)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
 
@@ -991,7 +998,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                 if(cloth[i].type == 9)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
     }
@@ -1003,7 +1010,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                 if( cloth[i].type == 10 && cloth[i].brand == bname)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
 
@@ -1012,7 +1019,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                if( cloth[i].type == 10 && cloth[i].price > pr1 && cloth[i].price < pr2)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
         
@@ -1021,7 +1028,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                if( cloth[i].type == 10 && cloth[i].color==color)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
 
@@ -1030,7 +1037,7 @@ void clothing()
             for(i=0; i<= count2; i++)
             {
                 if(cloth[i].type == 10)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, &cloth[count2].productNo, &cloth[count2].price, cloth[count2].color, cloth[count2].brand, &cloth[count2].rating, cloth[count2].size, cloth[count2].user );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", cloth[count2].name, cloth[count2].productNo, cloth[count2].price, cloth[count2].color, cloth[count2].brand, cloth[count2].rating, cloth[count2].size, cloth[count2].user );
             }
         }
     }
@@ -1044,7 +1051,7 @@ void clothing()
             for(j=0; j<= count2; j++)
             {
                 if(cloth[j].productNo == pNo)
-                  addToCart(cloth[j].name, pNo, cloth[j].price);
+                  addToCart(cloth[j].name, pNo, cloth[j].price, cloth[j].brand);
             }
         }
 
@@ -1057,7 +1064,7 @@ void furniture()
 {
     int choice, i, j, choice1, choice2, choice3, pNo;
     float pr1, pr2;
-    char bName[10],color[10];
+    char bname[10],color[10];
 
     printf("----------Sub-Categories--------");
     printf("\n1. Mattresses");
@@ -1105,7 +1112,7 @@ void furniture()
     if( choice2 == 1)
     {
         printf("Enter the brand name: ");
-        scanf("%s", bName);
+        scanf("%s", bname);
     }
 
     else if( choice2 == 2)
@@ -1129,7 +1136,7 @@ void furniture()
             for(i=0; i<= count3; i++)
             {
                 if( furn[i].type == 1 && furn[i].brand == bname)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, &furn[count1].productNo, &furn[count1].price, furn[count1].color, furn[count1].brand, &furn[count1].rating, furn[count1].size );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].color, furn[count1].brand, furn[count1].rating, furn[count1].size );
             }
         }
 
@@ -1138,7 +1145,7 @@ void furniture()
             for(i=0; i<= count3; i++)
             {
                if( furn[i].type == 1 && furn[i].price > pr1 && furn[i].price < pr2)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, &furn[count1].productNo, &furn[count1].price, furn[count1].color, furn[count1].brand, &furn[count1].rating, furn[count1].size );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].color, furn[count1].brand, furn[count1].rating, furn[count1].size );
             }
         }
         
@@ -1147,7 +1154,7 @@ void furniture()
             for(i=0; i<= count3; i++)
             {
                if( furn[i].type == 1 && furn[i].color == color)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, &furn[count1].productNo, &furn[count1].price, furn[count1].color, furn[count1].brand, &furn[count1].rating, furn[count1].size );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].color, furn[count1].brand, furn[count1].rating, furn[count1].size );
             }
         }
         else
@@ -1155,7 +1162,7 @@ void furniture()
             for(i=0; i<= count3; i++)
             {
                 if(furn[i].type == 1)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, &furn[count1].productNo, &furn[count1].price, furn[count1].color, furn[count1].brand, &furn[count1].rating, furn[count1].size );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].color, furn[count1].brand, furn[count1].rating, furn[count1].size );
             }
         }
     }
@@ -1164,10 +1171,10 @@ void furniture()
     {
         if( choice2 == 1)
         {
-            for(i=0; i<= count13; i++)
+            for(i=0; i<= count3; i++)
             {
                 if( furn[i].type == 2 && furn[i].brand == bname)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, &furn[count1].productNo, &furn[count1].price, furn[count1].color, furn[count1].brand, &furn[count1].rating, furn[count1].size );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].color, furn[count1].brand, furn[count1].rating, furn[count1].size );
             }
         }
 
@@ -1176,7 +1183,7 @@ void furniture()
             for(i=0; i<= count3; i++)
             {
                if( furn[i].type == 2 && furn[i].price > pr1 && furn[i].price < pr2)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, &furn[count1].productNo, &furn[count1].price, furn[count1].color, furn[count1].brand, &furn[count1].rating, furn[count1].size );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].color, furn[count1].brand, furn[count1].rating, furn[count1].size );
             }
         }
 
@@ -1185,7 +1192,7 @@ void furniture()
             for(i=0; i<= count3; i++)
             {
                if( furn[i].type == 2 && furn[i].color==color)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, &furn[count1].productNo, &furn[count1].price, furn[count1].color, furn[count1].brand, &furn[count1].rating, furn[count1].size );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].color, furn[count1].brand, furn[count1].rating, furn[count1].size );
             }
         }
 
@@ -1194,7 +1201,7 @@ void furniture()
             for(i=0; i<= count3; i++)
             {
                 if(furn[i].type == 2)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, &furn[count1].productNo, &furn[count1].price, furn[count1].color, furn[count1].brand, &furn[count1].rating, furn[count1].size );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].color, furn[count1].brand, furn[count1].rating, furn[count1].size );
             }
         }
     }
@@ -1206,7 +1213,7 @@ void furniture()
             for(i=0; i<= count3; i++)
             {
                 if( furn[i].type == 3 && furn[i].brand == bname)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, &furn[count1].productNo, &furn[count1].price, furn[count1].color, furn[count1].brand, &furn[count1].rating, furn[count1].size );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].color, furn[count1].brand, furn[count1].rating, furn[count1].size );
             }
         }
 
@@ -1215,7 +1222,7 @@ void furniture()
             for(i=0; i<= count3; i++)
             {
                if( furn[i].type == 3 && furn[i].price > pr1 && furn[i].price < pr2)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, &furn[count1].productNo, &furn[count1].price, furn[count1].color, furn[count1].brand, &furn[count1].rating, furn[count1].size );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].color, furn[count1].brand, furn[count1].rating, furn[count1].size );
             }
 
         }
@@ -1225,7 +1232,7 @@ void furniture()
             for(i=0; i<= count3; i++)
             {
                if( furn[i].type == 3 && furn[i].color == color)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, &furn[count1].productNo, &furn[count1].price, furn[count1].color, furn[count1].brand, &furn[count1].rating, furn[count1].size );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].color, furn[count1].brand, furn[count1].rating, furn[count1].size );
             }
         }
 
@@ -1234,7 +1241,7 @@ void furniture()
             for(i=0; i<= count3; i++)
             {
                 if(furn[i].type == 3)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, &furn[count1].productNo, &furn[count1].price, furn[count1].color, furn[count1].brand, &furn[count1].rating, furn[count1].size );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].color, furn[count1].brand, furn[count1].rating, furn[count1].size );
             }
         }
     }
@@ -1246,7 +1253,7 @@ void furniture()
             for(i=0; i<= count3; i++)
             {
                 if( furn[i].type == 4 && furn[i].brand == bname)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, &furn[count1].productNo, &furn[count1].price, furn[count1].color, furn[count1].brand, &furn[count1].rating, furn[count1].size );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].color, furn[count1].brand, furn[count1].rating, furn[count1].size );
             }
         }
 
@@ -1255,7 +1262,7 @@ void furniture()
             for(i=0; i<= count3; i++)
             {
                if( furn[i].type == 4 && furn[i].price > pr1 && furn[i].price < pr2)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, &furn[count1].productNo, &furn[count1].price, furn[count1].color, furn[count1].brand, &furn[count1].rating, furn[count1].size );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].color, furn[count1].brand, furn[count1].rating, furn[count1].size );
             }
 
         }
@@ -1264,7 +1271,7 @@ void furniture()
             for(i=0; i<= count3; i++)
             {
                if( furn[i].type == 4 && furn[i].color==color)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, &furn[count1].productNo, &furn[count1].price, furn[count1].color, furn[count1].brand, &furn[count1].rating, furn[count1].size );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].color, furn[count1].brand, furn[count1].rating, furn[count1].size );
             }
         }
 
@@ -1273,7 +1280,7 @@ void furniture()
             for(i=0; i<= count3; i++)
             {
                 if(furn[i].type == 4)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, &furn[count1].productNo, &furn[count1].price, furn[count1].color, furn[count1].brand, &furn[count1].rating, furn[count1].size );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].color, furn[count1].brand, furn[count1].rating, furn[count1].size );
             }
         }
     }
@@ -1285,7 +1292,7 @@ void furniture()
             for(i=0; i<= count3; i++)
             {
                 if( furn[i].type == 5 && furn[i].brand == bname)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, &furn[count1].productNo, &furn[count1].price, furn[count1].color, furn[count1].brand, &furn[count1].rating, furn[count1].size );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].color, furn[count1].brand, furn[count1].rating, furn[count1].size );
             }
         }
 
@@ -1294,7 +1301,7 @@ void furniture()
             for(i=0; i<= count3; i++)
             {
                if( furn[i].type == 5 && furn[i].price > pr1 && furn[i].price < pr2)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, &furn[count1].productNo, &furn[count1].price, furn[count1].color, furn[count1].brand, &furn[count1].rating, furn[count1].size );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].color, furn[count1].brand, furn[count1].rating, furn[count1].size );
             }
         }
 
@@ -1303,7 +1310,7 @@ void furniture()
             for(i=0; i<= count3; i++)
             {
                if( furn[i].type == 5 && furn[i].color == color)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, &furn[count1].productNo, &furn[count1].price, furn[count1].color, furn[count1].brand, &furn[count1].rating, furn[count1].size );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].color, furn[count1].brand, furn[count1].rating, furn[count1].size );
             }
         }
 
@@ -1312,7 +1319,7 @@ void furniture()
             for(i=0; i<= count3; i++)
             {
                 if(elec[i].type == 5)
-                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, &furn[count1].productNo, &furn[count1].price, furn[count1].color, furn[count1].brand, &furn[count1].rating, furn[count1].size );
+                  printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", furn[count1].name, furn[count1].productNo, furn[count1].price, furn[count1].color, furn[count1].brand, furn[count1].rating, furn[count1].size );
             }
         }
     }
@@ -1326,7 +1333,7 @@ void furniture()
             for(j=0; j<count1; j++)
             {
                 if(elec[j].productNo == pNo)
-                  addToCart(furn[j].name, pNo, furn[j].price);
+                  addToCart(furn[j].name, pNo, furn[j].price, furn[j].brand);
             }
         }
         else
@@ -1339,7 +1346,7 @@ void sports()
 {
     int choice, i, j, choice1, choice2, choice3, pNo;
     float pr1, pr2;
-    char bName[10];
+    char bname[10];
 
     printf("----------Sub-Categories--------");
     printf("\n1. Balls and Bats");
@@ -1379,7 +1386,7 @@ void sports()
 
     else if( choice1 == 2)
     {
-        sort2(sport, count5);
+        sort_sport2(sport, count5);
     }
 
     else
@@ -1388,7 +1395,7 @@ void sports()
     if( choice2 == 1)
     {
         printf("Enter the brand name: ");
-        scanf("%s", bName);
+        scanf("%s", bname);
     }
 
     else if( choice2 == 2)
@@ -1422,7 +1429,7 @@ void sports()
 
         else
         {
-            for(i=0; i= <count5; i++)
+            for(i=0; i<= count5; i++)
             {
                 if(sport[i].type == 1)
                   printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nInfo: %s\n", sport[count1].name, &sport[count1].productNo, &sport[count1].price, sport[count1].color, sport[count1].brand, sport[count1].rating, sport[count1].extra );
@@ -1621,7 +1628,7 @@ void sports()
             for(j=0; j<= count5; j++)
             {
                 if(sport[j].productNo == pNo)
-                  addToCart(sport[j].name, pNo, sport[j].price);
+                  addToCart(sport[j].name, pNo, sport[j].price, sport[j].brand);
             }
         }
         else
@@ -1947,7 +1954,7 @@ void healthcare()
             for(j=0; j<= count5; j++)
             {
                 if(heal[j].productNo == pNo)
-                  addToCart(heal[j].name, pNo, heal[j].price);
+                  addToCart(heal[j].name, pNo, heal[j].price, heal[j].brand);
             }
         }
         else
@@ -2212,7 +2219,7 @@ void grocery()
             for(j=0; j<= count1; j++)
             {
                 if(groc[j].productNo == pNo)
-                  addToCart(groc[j].name, pNo, groc[j].price);
+                  addToCart(groc[j].name, pNo, groc[j].price, groc[j].brand);
             }
         }
         else
@@ -2222,64 +2229,72 @@ void grocery()
 
 void search()
 {
-    char input[50],t[300],p[50];  
-    int i=0,num=0,j,k,flag,z1=0,z2=0,z3=0,z4=0,z5=0,z6=0;
-    printf("\nEnter the input : ");
-    scanf("%[^\n]s",input);
-    while(input[i]!='\0')
+    char input[50], t[300], p[50];  
+    int i=0, num=0, j, k, flag, z1=0, z2=0, z3=0, z4=0, z5=0, z6=0;
+    int t_size1, t_size2, t_size3, t_size4, t_size5, t_size6, p_size;
+    printf("\nEnter the product name : ");
+    scanf("%[^\n]s", input);
+
+    for(i=0;i <= count1;i++)
     {
-        if(input[i]==' ')
-            num++;
-        i++;
-    }
-    for(i=0;i < count1;i++)
-    {
-        flag=0;
+        flag = 0;
         t_size1 = strlen(elec[i].name);
-        p_size1 = strlen(input);
-        for(j=0;j<t_size1-p_size1;j++)
+        p_size = strlen(input);
+        for(j=0; j < t_size1 - p_size; j++)
         {
             k=0;
-            while((k < p_size1) && (input[k]==(elec[i].name)[j+k]))
-            {
-                k=k+1;
-            }
-            if(k == p_size1)
-            {
-                strcpy(result[z1].name,elec[i].name);
-                z1++;
-                break;
-            }
-        }
-
-    }
-    z1--;
-    printf("\n\n");
-    if(z1==-1)
-    {
-        printf("\n NOT FOUND\n");
-    }
-
-    printf("\n\nRESULTS :\n");
-    for(i=0;i<=z1;i++)
-    {
-        printf("%s\n",result[i].name);
-    }
-
-    for(i=0;i < count2;i++)
-    {
-        flag=0;
-        t_size2 = strlen(cloth[i].name);
-        for(j=0; j< t_size2-p_size2; j++)
-        {
-            k=0;
-            while((k < p_size2) && (input[k]==(cloth[i].name)[j+k]))
+            while((k < p_size) && (input[k] == (elec[i].name)[j+k]))
             {
                 k=k+1;
             }
             if(k == p_size)
             {
-                strcpy(result[z2].name,cloth[i].name);
+                strcpy(found1[z1].name, elec[i].name);
+                found1[z1].productNo = elec[i].productNo;
+                found1[z1].price = elec[i].price;
+                strcpy(found1[z1].brand, elec[i].brand);
+                found1[z1].rating = elec[i].rating;
+                strcpy(found1[z1].extra, found1[z1].extra);
+                z1++;
+                break;
+            }
+        }
+    }
+    z1--;
+    printf("\n\n");
+
+    if(z1==-1)
+    {
+        exit(0);
+    }
+
+    printf("\n\nRESULTS :\n");
+    for(i=0; i <= z1; i++)
+    {
+        printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nInfo: %s\n", found1[z1].name, found1[z1].productNo, found1[z1].price, found1[z1].brand, found1[z1].rating, found1[z1].extra );
+    }
+
+    for(i=0; i <= count2; i++)
+    {
+        flag =0;
+        t_size2 = strlen(cloth[i].name);
+        for(j=0; j< t_size2 - p_size; j++)
+        {
+            k=0;
+            while((k < p_size) && (input[k] == (cloth[i].name)[j+k]))
+            {
+                k = k + 1;
+            }
+            if(k == p_size)
+            {
+                strcpy(found2[z2].name, cloth[i].name);
+                found2[z2].productNo = cloth[i].productNo;
+                found2[z2].price = cloth[i].price;
+                strcpy(found2[z2].color, cloth[i].color);
+                strcpy(found2[z2].brand, cloth[i].brand);
+                found2[z2].rating = cloth[i].rating;
+                strcpy(found2[z2].size, cloth[i].size);
+                strcpy(found2[z2].user, cloth[i].user);
                 z2++;
                 break;
             }
@@ -2289,29 +2304,35 @@ void search()
     printf("\n\n");
     if(z2==-1)
     {
-        printf("\n NOT FOUND\n");
+        exit(0);
     }
 
     printf("\n\nRESULTS :\n");
-    for(i=0;i<=z2;i++)
+    for(i=0; i <= z2; i++)
     {
-        printf("%s\n",result[i].name);
+        printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\nUser: %s\n", found2[z2].name, found2[z2].productNo, found2[z2].price, found2[z2].color, found2[z2].brand, found2[z2].rating, found2[z2].size, found2[z2].user );
     }
       
-    for(i=0;i < count3;i++)
+    for(i=0; i <= count3; i++)
     {
         flag=0;
         t_size3 = strlen(furn[i].name);
-        for(j=0;j<t_size3-p_size3;j++)
+        for(j=0; j< t_size3 -p_size; j++)
         {
             k=0;
-            while((k < p_size3) && (input[k]==(furn[i].name)[j+k]))
+            while((k < p_size) && (input[k] == (furn[i].name)[j+k]))
             {
                 k=k+1;
             }
-            if(k == p_size3)
+            if(k == p_size)
             {
-                strcpy(result[z3].name,furn[i].name);
+                strcpy(found3[z3].name, furn[i].name);
+                found3[z3].productNo = furn[i].productNo;
+                found3[z3].price = furn[i].price;
+                strcpy(found3[z3].color, furn[i].color);
+                strcpy(found3[z3].brand, furn[i].brand);
+                found3[z3].rating = furn[i].rating;
+                strcpy(found3[z3].size, furn[i].size);
                 z3++;
                 break;
             }
@@ -2321,28 +2342,35 @@ void search()
     printf("\n\n");
     if(z3==-1)
     {
-        printf("\n NOT FOUND\n");
+        exit(0);
     }
 
     printf("\n\nRESULTS :\n");
-    for(i=0;i<=z3;i++)
+    for(i=0; i <= z3; i++)
     {
-        printf("%s\n",result[i].name);
+        printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nSize: %s\n", found3[z3].name, found3[z3].productNo, found3[z3].price, found3[z3].color, found3[z3].brand, found3[z3].rating, found3[z3].size );
     }
-    for(i=0;i < count4;i++)
+
+    for(i=0;i <= count4;i++)
     {
         flag=0;
         t_size4 = strlen(sport[i].name);
-        for(j=0;j<t_size4-p_size4;j++)
+        for(j=0; j< t_size4 - p_size; j++)
         {
             k=0;
-            while((k < p_size4) && (input[k]==(furn[i].name)[j+k]))
+            while((k < p_size) && (input[k] == (sport[i].name)[j+k]))
             {
                 k=k+1;
             }
-            if(k == p_size4)
+            if(k == p_size)
             {
-                strcpy(result[z4].name,furn[i].name);
+                strcpy(found4[z4].name, sport[i].name);
+                found4[z4].productNo = sport[i].productNo;
+                found4[z4].price = sport[i].price;
+                strcpy(found4[z4].color, sport[i].color);
+                strcpy(found4[z4].brand, sport[i].brand);
+                found4[z4].rating = sport[i].rating;
+                strcpy(found4[z4].extra, sport[i].extra);                
                 z4++;
                 break;
             }
@@ -2352,28 +2380,34 @@ void search()
     printf("\n\n");
     if(z4==-1)
     {
-        printf("\n NOT FOUND\n");
+        exit(0);
     }
 
     printf("\n\nRESULTS :\n");
-    for(i=0;i<=z4;i++)
+    for(i=0; i <= z4; i++)
     {
-        printf("%s\n",result[i].name);
+        printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\nInfo: %s\n", found4[z4].name, found4[z4].productNo, found4[z4].price, found4[z4].color, found4[z4].brand, found4[z4].rating, found4[z4].extra );
     }
-    for(i=0;i < count5;i++)
+
+    for(i=0; i <= count5; i++)
     {
         flag=0;
         t_size5 = strlen(heal[i].name);
-        for(j=0;j<t_size5-p_size5;j++)
+        for(j=0; j< t_size5 - p_size; j++)
         {
             k=0;
-            while((k < p_size5) && (input[k]==(heal[i].name)[j+k]))
+            while((k < p_size) && (input[k] == (heal[i].name)[j+k]))
             {
                 k=k+1;
             }
-            if(k == p_size5)
+            if(k == p_size)
             {
-                strcpy(result[z5].name,heal[i].name);
+                strcpy(found5[z5].name, heal[i].name);
+                found5[z5].productNo = heal[i].productNo;
+                found5[z5].price = heal[i].price;
+                strcpy(found5[z5].color, heal[i].color);
+                strcpy(found5[z5].brand, heal[i].brand);
+                found5[z5].rating = heal[i].rating;
                 z5++;
                 break;
             }
@@ -2383,28 +2417,33 @@ void search()
     printf("\n\n");
     if(z5==-1)
     {
-        printf("\n NOT FOUND\n");
+        exit(0);
     }
 
     printf("\n\nRESULTS :\n");
-    for(i=0;i<=z5;i++)
+    for(i=0;i <= z5;i++)
     {
-        printf("%s\n",result[i].name);
+        printf("Name: %s\nProduct No: %d\nPrice: %f\nColor: %s\nBrand: %s\nRating: %f\n", found5[z5].name, found5[z5].productNo, found5[z5].price, found5[z5].color, found5[z5].brand, found5[z5].rating );
     }
     for(i=0;i < count6;i++)
     {
         flag=0;
         t_size6 = strlen(groc[i].name);
-        for(j=0;j<t_size6-p_size6;j++)
+        for(j=0;j< t_size6 - p_size; j++)
         {
             k=0;
-            while((k < p_size6) && (input[k]==(groc[i].name)[j+k]))
+            while((k < p_size) && (input[k]==(groc[i].name)[j+k]))
             {
                 k=k+1;
             }
-            if(k == p_size6)
+            if(k == p_size)
             {
-                strcpy(result[z6].name,groc[i].name);
+                strcpy(found6[z6].name, groc[i].name);
+                found6[z6].productNo = groc[i].productNo;
+                found6[z6].price = groc[i].price;
+                strcpy(found6[z6].brand, groc[i].brand);
+                found6[z6].rating = groc[i].rating;
+                strcpy(found6[z6].quantity, groc[i].quantity);
                 z6++;
                 break;
             }
@@ -2412,15 +2451,20 @@ void search()
     }
     z6--;
     printf("\n\n");
-    if(z6==-1)
+    if(z6 == -1)
     {
-        printf("\n NOT FOUND\n");
+        exit(0);
     }
 
     printf("\n\nRESULTS :\n");
-    for(i=0;i<=z6;i++)
+    for(i=0; i<= z6; i++)
     {
-        printf("%s\n",result[i].name);
+        printf("Name: %s\nProduct No: %d\nPrice: %f\nBrand: %s\nRating: %f\nQuantity: %s\n", found6[z6].name, found6[z6].productNo, found6[z6].price, found6[z6].brand, found6[z6].rating, found6[z6].quantity );
+    }
+
+    if( z1 == -1 && z2 == -1 && z3 == -1 && z4 == -1 && z5 == -1 && z6 == -1 )
+    {
+        printf("\nNO RESULTS\n");
     }
 }
 
@@ -2446,7 +2490,7 @@ void displayCart()
     }
 }
 
-void addToCart(char name[20], int pNo, float price)
+void addToCart(char name[20], int pNo, float price, char brand[15])
 {
     CART *temp,*ptr;
     temp = (CART *) malloc(sizeof(CART *));
@@ -2459,7 +2503,9 @@ void addToCart(char name[20], int pNo, float price)
     {  
         strcpy(ptr->productName, name);
         ptr->productNo = pNo;
-        ptr->price = price;  
+        ptr->price = price; 
+        strcpy(ptr->brand, brand);
+
         if(start == NULL)  
         {  
             ptr -> next = NULL;  
@@ -2480,7 +2526,6 @@ void addToCart(char name[20], int pNo, float price)
         }  
     }  
 }
-
 
 void sort_elec1(EA a[], int count)
 {
@@ -2562,8 +2607,6 @@ void sort_elec2(EA a[], int count)
     }
 }
 
-
-
 void sort_cloth1(CA a[], int count)
 {
     int i,j,max,index;
@@ -2611,6 +2654,7 @@ void sort_cloth1(CA a[], int count)
 }
 
 void sort_cloth2(CA a[], int count)
+
 {
     int i,j,index;
     for(i=0;i<=count-1;i++)
@@ -2655,7 +2699,6 @@ void sort_cloth2(CA a[], int count)
         a[index].type=temp.type;
     }
 }
-
 
 void sort_furn1(FN a[], int count)
 {
@@ -2740,8 +2783,6 @@ void sort_furn2(FN a[], int count)
         a[index].type=temp.type;
     }
 }
-
-
 
 void sort_sport1(SF a[], int count)
 {
@@ -2829,7 +2870,6 @@ void sort_sport2(SF a[], int count)
     }
 }
 
-
 void sort_heal1(HC a[], int count)
 {
     int i,j,max,index;
@@ -2909,7 +2949,6 @@ void sort_heal2(HC a[],int count)
         a[index].type=temp.type;
     }
 }
-
 
 void sort_groc1(GR a[], int count)
 {
