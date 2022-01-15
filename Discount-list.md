@@ -25,7 +25,7 @@ Sparnod Fitness : 25% off <br>
 MoonEyes : 15% off <br>
 Navaratna: 20% off <br>
 Garnier : 10% off <br>
-Amazon Brand-Presto : 50% off <br>
+Presto : 50% off <br>
 Lakme : Buy 1 get 1 free <br>
 Himalaya : 5 % off <br>
 <br>
